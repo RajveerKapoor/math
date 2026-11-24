@@ -1,0 +1,6 @@
+4 0 1 graphs 10 ELW violations 0 max(lhs-rhs) (np.float64(8.881784197001252e-16), 'CE', 2, 1)
+5 0 1 graphs 33 ELW violations 0 max(lhs-rhs) (np.float64(3.1086244689504383e-15), 'DCo', 2, 2)
+6 0 1 graphs 155 ELW violations 0 max(lhs-rhs) (np.float64(5.329070518200751e-15), 'ECZ_', 2, 2)
+7 0 1 graphs 1043 ELW violations 0 max(lhs-rhs) (np.float64(1.4210854715202004e-14), 'F?zv_', 2, 2)
+8 0 1 graphs 12345 ELW violations 0 max(lhs-rhs) (np.float64(2.842170943040401e-14), 'G~~~~{', 8, 1)
+9 0 1 graphs 274667 ELW violations 0 max(lhs-rhs) (np.float64(3.197442310920451e-14), 'H??Ffz{', 2, 2)

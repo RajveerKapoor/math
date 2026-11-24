@@ -1,0 +1,4 @@
+10 0 4 graphs 3003651 ELW violations 0 max(lhs-rhs) (np.float64(3.907985046680551e-14), 'I??Ffb{~?', 2, 2)
+10 1 4 graphs 2790736 ELW violations 0 max(lhs-rhs) (np.float64(3.552713678800501e-14), 'I??Fvrw|?', 2, 2)
+10 2 4 graphs 3092500 ELW violations 0 max(lhs-rhs) (np.float64(2.4868995751603507e-14), 'I?BfFrw}?', 2, 2)
+10 3 4 graphs 3118280 ELW violations 0 max(lhs-rhs) (np.float64(2.1316282072803006e-14), 'I??FFB_~?', 2, 2)
