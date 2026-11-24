@@ -1,0 +1,7 @@
+3 0 1 graphs 2 nonsingular 1 twinfree 1 viol_nonsing 0 viol_twinfree 0 min_nons (1000000000.0, '') min_tf (1000000000.0, '')
+4 0 1 graphs 6 nonsingular 3 twinfree 3 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(0.9623886081840318), 'CV') min_tf (np.float64(0.9623886081840318), 'CV')
+5 0 1 graphs 21 nonsingular 8 twinfree 11 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(1.106932641439851), 'DU{') min_tf (np.float64(1.106932641439851), 'DU{')
+6 0 1 graphs 112 nonsingular 52 twinfree 61 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(1.3711154405659318), 'EUZw') min_tf (np.float64(0.9785771436201571), 'EUzw')
+7 0 1 graphs 853 nonsingular 342 twinfree 507 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(1.3380673474236318), 'F]y~w') min_tf (np.float64(0.7445626465380304), 'FUxvw')
+8 0 1 graphs 11117 nonsingular 5724 twinfree 7442 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(1.622055632130298), 'GU~vv{') min_tf (np.float64(1.2111025509279756), 'GUxv~{')
+9 0 1 graphs 261080 nonsingular 141063 twinfree 197772 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(1.905789857203306), 'H]y~~~~') min_tf (np.float64(1.544003745317534), 'HUxv~~~')
