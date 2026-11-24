@@ -1,0 +1,1 @@
+n 15 groups colliding at K0 360 groups still colliding at K1 0
