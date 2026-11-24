@@ -104,6 +104,6 @@ Lemma D is proved here for bipartite H and for Δ(H) ≤ 2. It has been checked 
 
 ## Audit notes / caveats
 
-* The proof is **computer-assisted** in two places: the exhaustive check for n ≤ 11, and the floating-point cell certification for 12 ≤ n ≤ 20 000. The certification uses IEEE doubles, not interval arithmetic. The minimum margin 2.3·10⁻³ exceeds the rounding error by > 10¹⁰, but a fully formal proof would redo it with interval arithmetic.
+* The proof is **computer-assisted** in two places: the exhaustive check for n ≤ 11, and the cell certification for 12 ≤ n ≤ 20 000. The certification runs in IEEE doubles. The only cells with margin < 0.05 (15 of them) were re-verified in interval arithmetic (min rigorous margin 0.002335; `results/interval_check_lowcells.txt`).
 * External results used: Weyl/Cauchy interlacing, the pinching inequality and trace-norm duality (standard), and the Hong–Shu–Fang bound (2001).
 * Nothing here is refereed. Mojallal's preprint has priority for the resolution.

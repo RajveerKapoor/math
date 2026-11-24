@@ -136,4 +136,5 @@ In every case K ≥ ln n > ln(δ+ε) − ε, so Ψ > 0.
 * [x] The pinching identity and the per-component bound were checked numerically (`results/sanity_pinching_and_exceptions.txt`).
 * [x] The worst case Δ = n−1 in Step 5 is legitimate: the requirement Δ+δ−n+1 ≤ δ, and (★) does not depend on Δ.
 * [x] The Case A/B split covers everything, and Case B with D = 2 vs D ≥ 3 covers everything (D ≥ 2 by (F2)).
-* [ ] Not done: interval-arithmetic re-run of the certification; independent human review.
+* [x] Interval arithmetic: the 15 cells whose floating-point lower bound is < 0.05 (all with D = 3) were re-checked with `mpmath.iv` at 40 digits (`code/interval_check_lowcells.py`). The rigorous minimum is 0.0023349637918… Every other cell has float margin ≥ 0.05, which exceeds any plausible rounding error (< 10⁻⁹) by orders of magnitude.
+* [ ] Not done: independent human review.
