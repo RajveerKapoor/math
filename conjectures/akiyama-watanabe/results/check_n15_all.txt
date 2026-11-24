@@ -1,0 +1,1 @@
+quad15.g6 graphs 70837 needed exact 0 (all certified a >= 10 by greedy forests)

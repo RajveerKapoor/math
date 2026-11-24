@@ -28,7 +28,13 @@ Write a(G) for the maximum induced forest size. Deleting edges never decreases a
    | 14 | 14805 | 9/14 |
 
    No counterexample for any 8 ≤ n ≤ 14. (Smaller n are trivial.)
-2. **n = 16, minimum degree ≥ 3** (3-connected-type quadrangulations): 64 graphs, min a/n = 10/16 = 5/8 (tight, no counterexample). The full n = 16 class with degree-2 vertices was not enumerated: there are 2.8·10⁸ bipartite candidates, too many for our planarity filter.
+2. **n = 15 and n = 16, all quadrangulations (new, via growth).** Every simple quadrangulation with a degree-2 vertex x arises from one with n−1 vertices by inserting x across a face diagonal. So the class with n vertices is the grown class united with the min-degree-≥3 class (`code/grow.py`, canonical forms by `nauty-labelg`).
+   The method was validated by reproducing exactly the 14 805 quadrangulations with n = 14 from the 3 205 with n = 13, plus the 12 of min degree 3.
+   Results:
+   * **n = 15:** 70 837 quadrangulations, all with a ≥ 10 = ⌈5n/8⌉.
+   * **n = 16:** 355 359 quadrangulations, all with a ≥ 10 = 5n/8.
+   * **No counterexample.** Lower bounds were certified by randomized greedy induced forests (`code/check_aw.py`); the exact solver was never needed.
+2b. **n = 16, minimum degree ≥ 3** (3-connected-type quadrangulations): 64 graphs, min a/n = 10/16 = 5/8 (tight, no counterexample). The full n = 16 class with degree-2 vertices was not enumerated: there are 2.8·10⁸ bipartite candidates, too many for our planarity filter.
 3. **Radial graphs of polyhedra.** We computed a(G) exactly with CP-SAT (`code/cpsat_forest.py`). The tetrahedron gives Q₃ (5/8). The octahedron and cube give 10/14, and the icosahedron and dodecahedron give 23/32. Larger maps move *away* from 5/8.
 4. **The Albertson–Berman-type "triangle of gadgets" construction cannot work with small gadgets.**
    Glue three copies of a gadget H at pairs of same-coloured terminals x, y, z, giving 3n_H − 3 vertices. Then
@@ -53,7 +59,7 @@ Consequently, if 8a(H) < 5n_H + 3, then G violates the Akiyama–Watanabe bound.
 Finally, 2a − 2 < 5(2n_H − 2)/8 ⟺ 8a < 5n_H + 3. ∎
 
 In particular, it suffices to find a *forced* vertex s (one lying in every maximum induced forest) in a graph with 8a(H) ≤ 5n_H + 2.
-Among the quadrangulations we enumerated (all with n ≤ 14, plus those with n = 16 and min degree ≥ 3), the only ones meeting this condition have (n, a) = (8, 5), (14, 9) or (16, 10). n = 15, and n = 16 with degree-2 vertices, were not enumerated.
+Among the quadrangulations we enumerated (all with n ≤ 14, plus those with n = 16 and min degree ≥ 3), the only ones meeting this condition have (n, a) = (8, 5), (14, 9) or (16, 10). For n = 15 none can meet it, since all have a ≥ 10. The n = 16 graphs with degree-2 vertices were checked only for the bound, not for forced vertices.
 
 **Search result:** `code/forced.py` checked all such graphs: Q₃, the 13 quadrangulations with n = 14 and a = 9, and the 4 with n = 16, a = 10, min degree ≥ 3. **None has a forced vertex.** In each of them, every vertex is avoided by some maximum induced forest (`results/forced_vertices_n8_n14_n16d3.txt`).
 The stricter two-terminal variant (`code/glue2.py`) likewise found nothing for n_H ≤ 14.

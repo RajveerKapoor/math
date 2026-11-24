@@ -1,0 +1,4 @@
+q16part_00 graphs 88840 needed exact 0 min a/n among exact-checked (9, None)
+q16part_01 graphs 88840 needed exact 0 min a/n among exact-checked (9, None)
+q16part_02 graphs 88840 needed exact 0 min a/n among exact-checked (9, None)
+q16part_03 graphs 88839 needed exact 0 min a/n among exact-checked (9, None)
