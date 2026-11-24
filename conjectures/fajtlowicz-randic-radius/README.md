@@ -17,7 +17,7 @@ Stronger form (Caporossi–Hansen 2000): R(G) ≥ r(G) for all connected G excep
 
 ## Our observations (2026-11-24)
 1. **Reduction (one line; priority uncertain).** Since r ≤ d, the bound R ≥ d/2 gives R ≥ r − 1 whenever **d ≥ 2r − 2**. So the conjecture is open only for "cycle-like" graphs with **d ≤ 2r − 3**. Trees always have d ∈ {2r−1, 2r}, so they fall in the easy range.
-   The neither of the two surveys we read records this observation. It is elementary, so it may well be known.
+   Neither of the two surveys we read records this observation. It is elementary, so it may well be known.
 2. **Exhaustive computation, connected graphs with n ≤ 9** (`code/randic2.py`; distances by repeated matrix products):
    * min R − (r−1) = √2 − 1/2 ≈ 0.914, attained exactly by the even paths P₄, P₆, P₈;
    * the harmonic index H also satisfies H ≥ r − 1 (min slack 5/6);
