@@ -56,7 +56,7 @@ q_K + (1+μ₁(K))(p_K+p₀_K) ≤ h_K(μ₁(K) − d̄_K).
 
 **Proof of the theorem.** Disconnected nonsingular graphs follow from the connected case, because energies add and each component has δ ≥ 1, so the inequality is strict.
 Let G be connected, nonsingular and not complete.
-1. **n ≤ 11: exhaustive computer check** (`code/check_energy_bound.py`): all 1 018 690 327 connected graphs on ≤ 11 vertices; minimum slack E−(Δ+δ) over non-complete nonsingular graphs ≥ 0.96. *(The n = 11 run: see `results/energy_bound_n11.txt`.)*
+1. **n ≤ 11: exhaustive computer check** (`code/check_energy_bound.py`): all 1 018 690 327 connected graphs on ≤ 11 vertices (n = 11: 1 006 700 565 graphs, 48 residue classes, completed). Minimum slack E−(Δ+δ) over non-complete nonsingular graphs ≥ 0.96 (≥ 2.14 at n = 11). See `results/energy_bound_n11.txt`.
 2. **Δ+δ ≤ n:** by AM–GM, E ≥ n|det A|^{1/n} ≥ n ≥ Δ+δ. Equality would force A² = I, i.e. G = K₂.
    From now on Δ+δ ≥ n+1, so δ ≥ 2, and D := Δ_H = n−1−δ ≥ 2.
 3. **Case A: 2m̄ ≤ n/4.** Then d̄_H ≤ 1/4. The non-isolated part of H has h ≤ 2m̄ ≤ n/4 vertices, and every component with an edge has μ₁ ≥ 1.
@@ -85,7 +85,7 @@ The full write-up with every inequality spelled out is in [`PROOF.md`](PROOF.md)
 | check | scope | outcome | file |
 |---|---|---|---|
 | E ≥ Δ+δ, nonsingular, connected | all graphs n ≤ 10 (11.7 M at n = 10) | 0 violations | `results/energy_bound_n*.txt` |
-| same | n = 11 (≈1.0·10⁹ graphs) | see file | `results/energy_bound_n11.txt` |
+| same | n = 11 (1 006 700 565 graphs) | 0 violations; min slack 2.14 (nonsingular), 1.99 (twin-free) | `results/energy_bound_n11.txt` |
 | twin-free strengthening (Conjecture T) | connected n ≤ 10 (and n = 11 run) | 0 violations | same files |
 | Lemma D (complement inequality) | all graphs n ≤ 10 | 0 violations; equality cases P₃,P₄,P₅,C₄,C₆,CP(k),K₁∨CP(k) | `results/lemma_D_*.txt` |
 | Mojallal's bound E ≥ rank + d̄ − 1 | all graphs 5 ≤ n ≤ 10 | 0 violations (n = 4: only P₄ and the paw fail, as the paper states) | `results/mojallal_bound_*.txt` |
