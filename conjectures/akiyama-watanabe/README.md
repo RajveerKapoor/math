@@ -37,6 +37,28 @@ Write a(G) for the maximum induced forest size. Deleting edges never decreases a
    We show that a counterexample by this route requires 8·FVS(H) > 3n_H − 3, together with the terminal restrictions f(neither) ≥ c+1 and f(both) ≥ c+2.
    *Result:* among all quadrangulations with n_H ≤ 14, and all 3-connected ones with n_H = 16, every graph meeting the size condition has completely **flexible** terminals (f ≡ c). So no gadget of this size works; the best triangle bound is ratio 1/3 < 3/8.
 
+
+## 5. A gluing lemma: forced vertices would disprove the conjecture (proved)
+
+**Lemma.** Let H be bipartite planar with a = a(H). Let s, t be vertices of the same colour that lie on a common face. Glue two copies H₁, H₂ by identifying s₁ = t₂ =: X and t₁ = s₂ =: Y. The result G is bipartite and planar, with 2n_H − 2 vertices.
+Suppose (i) every maximum induced forest of H contains s or t, and (ii) either no maximum induced forest contains s but not t, or no maximum induced forest contains t but not s. Then a(G) ≤ 2a − 2.
+Consequently, if 8a(H) < 5n_H + 3, then G violates the Akiyama–Watanabe bound.
+
+*Proof.* Let F be an induced forest of G and F_i = F ∩ V(H_i). Each F_i is an induced forest of H_i, and |F| = |F₁| + |F₂| − |F ∩ {X,Y}|.
+* If X, Y ∈ F, then |F| ≤ 2a − 2.
+* If neither is in F, (i) gives |F_i| ≤ a − 1, so |F| ≤ 2a − 2.
+* If exactly one is in F, say X: then F₁ contains s but not t, and F₂ contains t but not s. By (ii) one of them has size ≤ a − 1, so |F| ≤ a + (a−1) − 1.
+* Y alone is symmetric.
+
+Finally, 2a − 2 < 5(2n_H − 2)/8 ⟺ 8a < 5n_H + 3. ∎
+
+In particular, it suffices to find a *forced* vertex s (one lying in every maximum induced forest) in a graph with 8a(H) ≤ 5n_H + 2.
+The only quadrangulations with n ≤ 16 meeting the size condition have (n, a) = (8, 5), (14, 9) or (16, 10).
+
+**Search result:** `code/forced.py` checked all such graphs: Q₃, the 13 quadrangulations with n = 14 and a = 9, and the 4 with n = 16, a = 10, min degree ≥ 3. **None has a forced vertex.** In each of them, every vertex is avoided by some maximum induced forest (`results/forced_vertices_n8_n14_n16d3.txt`).
+The stricter two-terminal variant (`code/glue2.py`) likewise found nothing for n_H ≤ 14.
+This "flexibility" of near-extremal graphs is suggestive evidence *for* the conjecture. Proving that tight graphs never have forced vertices would rule out this whole family of constructions.
+
 ## What remains open
 Everything: the conjecture itself. Ideas not yet tried:
 * gadgets with degree-2 vertices at n_H ≥ 16;
