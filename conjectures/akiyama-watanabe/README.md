@@ -53,7 +53,7 @@ Consequently, if 8a(H) < 5n_H + 3, then G violates the Akiyama–Watanabe bound.
 Finally, 2a − 2 < 5(2n_H − 2)/8 ⟺ 8a < 5n_H + 3. ∎
 
 In particular, it suffices to find a *forced* vertex s (one lying in every maximum induced forest) in a graph with 8a(H) ≤ 5n_H + 2.
-The only quadrangulations with n ≤ 16 meeting the size condition have (n, a) = (8, 5), (14, 9) or (16, 10).
+Among the quadrangulations we enumerated (all with n ≤ 14, plus those with n = 16 and min degree ≥ 3), the only ones meeting this condition have (n, a) = (8, 5), (14, 9) or (16, 10). n = 15, and n = 16 with degree-2 vertices, were not enumerated.
 
 **Search result:** `code/forced.py` checked all such graphs: Q₃, the 13 quadrangulations with n = 14 and a = 9, and the 4 with n = 16, a = 10, min degree ≥ 3. **None has a forced vertex.** In each of them, every vertex is avoided by some maximum induced forest (`results/forced_vertices_n8_n14_n16d3.txt`).
 The stricter two-terminal variant (`code/glue2.py`) likewise found nothing for n_H ≤ 14.
