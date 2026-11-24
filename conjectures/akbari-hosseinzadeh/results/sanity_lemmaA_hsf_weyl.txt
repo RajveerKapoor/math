@@ -1,0 +1,1 @@
+nonsingular samples 2973 min(E - LemmaA bound) 0.05474728484511271 min(rho-l1) -5.329070518200751e-15 min((n-delta)-M) -1.7763568394002505e-15
