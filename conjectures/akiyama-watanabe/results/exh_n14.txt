@@ -1,0 +1,1 @@
+n 14 bip graphs 1313949 planar (quadrangulations) 14805 min a/n (0.6428571428571429, 'M???EB_w?wBOt_r_?', 9)  5/8= 0.625

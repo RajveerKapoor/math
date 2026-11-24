@@ -3,3 +3,6 @@
 | # | Conjecture | Posed by | Status | Folder |
 |---|------------|----------|--------|--------|
 | 1 | Akbari–Hosseinzadeh conjecture (energy of nonsingular graphs ≥ Δ+δ) | S. Akbari, M. A. Hosseinzadeh | ALREADY (CLAIMED) RESOLVED — Mojallal, arXiv:2608.22139 (Aug 2026). Independent computer-assisted proof given here; twin-free strengthening still open | [conjectures/akbari-hosseinzadeh](conjectures/akbari-hosseinzadeh/) |
+| 2 | Gregory's conjecture (Perron mass on independent sets) | D. Gregory (via Cioabă) | ALREADY DISPROVED in literature (e.g. arXiv:2604.24077); we rediscovered a simple counterexample and found a typo in the survey statement | [conjectures/gregory](conjectures/gregory/) |
+| 3 | Akiyama–Watanabe conjecture (induced forests ≥ 5n/8 in bipartite planar graphs) | J. Akiyama, M. Watanabe; M. Albertson, R. Haas | PARTIAL PROGRESS: exhaustive for quadrangulations n ≤ 14 (and 3-connected n = 16); triangle-of-gadgets construction ruled out for small gadgets | [conjectures/akiyama-watanabe](conjectures/akiyama-watanabe/) |
+| 4 | Hong's problem (min λ₁ − d̄ ⇒ Δ−δ ≤ 1) | Y. Hong | PARTIAL PROGRESS: verified n ≤ 10 (all m), sparse n ≤ 14 | [conjectures/hong-problem](conjectures/hong-problem/) |
