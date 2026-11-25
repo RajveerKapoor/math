@@ -120,6 +120,12 @@ The base case is n = 6, verified. On every connected graph with ≤ 9 vertices, 
 
 The inequality itself holds there with large slack (γ_c = 8 against 2R′ − 4 = 12.67, verified by computer). So a proof needs multi-vertex moves or a global argument.
 
+#### Why simple certificates for D\* fail (negative results, 2026-11-25)
+* *Upward forest.* Point every vertex to its highest-degree higher neighbour, then join the trees greedily. The resulting tree violates the D\* bound in 8 of 3 829 configurations at n = 7 and in 29 of 83 545 at n = 8, by up to 0.83 (`code/upforest.c`). In these cases the optimal connected dominating set uses low-degree connectors.
+* *1-swap local optima.* A spanning tree admitting no leaf-increasing edge swap can still violate the bound: 41 configurations at n = 7 and 170 at n = 8 (`code/localopt.c`).
+* So D\* is tight enough at small n that a proof must use genuinely global structure. Alternatively, use an argument valid for n ≥ 10, where the slack observed on random and structured graphs is large (`code/dstar_big.py`, worst ≈ 1.9 even with heuristic γ_c upper bounds), combined with the exhaustive n ≤ 9 base.
+* *Deletion-then-DLS approach.* Delete leaves and then cycle edges at locally minimal vertices, which keeps R′ non-increasing, aiming for a long tree with leaves at both ends, then apply DLS. This stalls for the same reason as the safe-move approach: bags admit no R′-non-increasing core-edge deletion until leaves are removed, and removing leaves destroys the "+2" at the path ends.
+
 ### A pointed version: "Theorem F" (conjectured; bag-specific)
 > **Theorem F (conjectured).** In every bag H, for *every* vertex z of maximum degree, R′(H) ≥ ecc_C(z) + 1.
 
