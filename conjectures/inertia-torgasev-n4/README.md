@@ -104,5 +104,15 @@ Hence the reduced graphs with basis H are exactly the cliques of an explicit *co
 * *Validation:* the same code reproduces Torgašev's n(1), n(2), n(3) = 2, 6, 14 from all nonsingular bases with n⁻ = 1, 2, 3. It also reproduces the Akbari–Cameron–Khosrovshahi maxima m(r) = 2, 3, 6, 8, 14, 18, 30, 38 for ranks r = 2, …, 9.
 * *Result:* the maximum over all 45 155 bases is **30** (`results/mohammadian_k4_summary.txt`). It is attained by 3 260 bases, which give **4 pairwise non-isomorphic graphs** on 30 vertices, with 155, 187, 211 and 225 edges (`results/mohammadian_k4_extremal_order30.g6`). Each has exact rank 8 and inertia (4, 22, 4).
 
+*Refinement: maximum order by inertia.* The same computation gives, for each n⁺, the largest reduced graph with exactly k negative eigenvalues (no isolated vertices):
+
+| k = n⁻ | n⁺ = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 3 | **6** | 5 | | | | | | | | |
+| 3 | 4 | 8 | **14** | 12 | 10 | 9 | | | | | |
+| 4 | 5 | 10 | 18 | **30** | 26 | 22 | 20 | 17 | 15 | 15 | 15 |
+
+The maximum always sits at n⁺ = n⁻, with value 2^{k+1} − 2, and the order decreases once n⁺ > n⁻. This fits the observation in `conjectures/akbari-cameron-khosrovshahi`: the ACK conjecture implies Mohammadian's conjecture for all graphs with n⁺ ≤ n⁻, so only the decreasing right half of each row needs a separate argument.
+
 ## Process note (honesty)
 We searched for a counterexample before checking for later refutations of the conjecture. The check made afterwards found Chen–Li. Our counterexample is therefore *not* new, and we do not claim it. We claim only the exact value n⁺(4) = 11, the classification, and the graph Γ, all with uncertain priority.
