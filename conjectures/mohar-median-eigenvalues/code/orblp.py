@@ -53,7 +53,8 @@ class LP:
 def pools(d,specs):
     for deg,R in specs:
         g=np.array(list(itertools.product(range(-R,R+1),repeat=deg)),dtype=float)
-        for lead in (1,2): yield deg,np.hstack([np.full((len(g),1),float(lead)),g])
+        leads=(1,2,3,4) if deg<=2 else (1,2)
+        for lead in leads: yield deg,np.hstack([np.full((len(g),1),float(lead)),g])
 def run(d,s1,s2,N=3001,rounds=25,specs=None,verbose=False):
     specs=specs or [(1,max(12,d)),(2,max(10,d)),(3,6),(4,4),(5,2)]
     lp=LP(d,s1,s2,N); P=list(pools(d,specs))
