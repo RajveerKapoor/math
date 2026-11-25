@@ -29,7 +29,7 @@ If (P) holds, then **Reed's domination conjecture γ(G) ≤ ⌈n/3⌉ holds for 
 1. **Elementary reduction (folklore-level; priority uncertain).** If G has a Hamiltonian path, cutting it into consecutive 3-vertex segments gives ⌊n/3⌋ disjoint paths. So **any counterexample to (P) is non-traceable.**
    The smallest non-traceable 3-connected cubic graphs have 28 vertices: 1 graph on 28, 9 on 30, 126 on 32 (Goedgebeur–Ozeki–Van Cleemput–Wiener, arXiv:1806.04451, complete up to 32 vertices).
    Hence **(P) holds for every 3-connected cubic graph with ≤ 26 vertices.**
-2. **Exhaustive check of the stronger equivalent claims** for all 3-connected cubic graphs with 8–22 vertices (`code/lam.c`, `code/lam22.c`; graphs from `nauty-geng -c -d3 -D3`, filtered by 3-edge-connectivity).
+2. **Exhaustive check of the stronger equivalent claims** for all 3-connected cubic graphs with 8–20 vertices; n = 22 run in progress (`code/lam.c`, `code/lam22.c`; graphs from `nauty-geng -c -d3 -D3`, filtered by 3-edge-connectivity).
    * The claims checked were (z1), (z3), (z7), (z8) at n ∈ {12, 18}; (f1), (f2) at n ∈ {10, 16}; (t2) at n ∈ {8, 14, 20}; and (f1) at n = 22.
    * **No violation.** At n = 20 there are 396 150 3-connected cubic graphs.
    * These claims are not implied by traceability, so this is new evidence. By Kelmans' equivalence, any violation would have produced a counterexample to (P).
