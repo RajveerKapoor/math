@@ -22,7 +22,7 @@ for line in open('all/hog_all.g6'):
     if n<8 or n>120: continue
     G=nx.from_graph6_bytes(g.encode())
     if not nx.is_bipartite(G) or not nx.check_planarity(G)[0]: continue
-    cnt+=1; best,bound,opt=max_induced_forest(G)
+    cnt+=1; best,bound,opt=max_induced_forest(G,tl=30); print("done",gid,n,best,bound,opt,flush=True)
     need=math.ceil(5*n/8)
     if bound<need: viol+=1; print('AW VIOLATION',gid,n,bound,need,flush=True)
     if best<need: print('  not certified yet',gid,n,best,bound,need,flush=True)
