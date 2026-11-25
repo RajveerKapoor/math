@@ -41,9 +41,34 @@ def lll_candidates(at, degs=(3,4,5,6,7,8,9,10), scales=(1e3,1e4,1e5)):
                     p=np.array(c[::-1],dtype=float); p=np.trim_zeros(p,'f')
                     if len(p)>=2: out.append(p if p[0]>0 else -p)
     return out
+def cheb_candidates(at, degs=(4,5,6,8,10,12), scales=(1e2,1e3,1e4), d=None):
+    # integer-Chebyshev style: LLL with sample points spread over each atom cluster (weights = cluster masses)
+    from sympy.polys.matrices import DomainMatrix
+    from sympy import ZZ
+    xs=sorted(at); cl=[]
+    for t,u in xs:
+        if cl and abs(t-cl[-1][-1][0])<0.08: cl[-1].append((t,u))
+        else: cl.append([(t,u)])
+    pts=[];ws=[]
+    for c in cl:
+        lo=min(t for t,u in c)-0.01; hi=max(t for t,u in c)+0.01; w=sum(u for t,u in c)
+        if abs(hi-lo)<0.03 and abs(round((lo+hi)/2)-(lo+hi)/2)<0.02: continue   # integer atoms (e.g. Perron) are exact eigenvalues
+        for t in np.linspace(lo,hi,5): pts.append(t); ws.append(np.sqrt(w))
+    out=[]
+    if not pts: return out
+    for m in degs:
+        for S in scales:
+            rows=[[1 if k==j else 0 for k in range(m+1)]+[int(round(S*w*x**j)) for x,w in zip(pts,ws)] for j in range(m+1)]
+            try: R=DomainMatrix([[ZZ(v) for v in r] for r in rows],(m+1,m+1+len(pts)),ZZ).lll().to_Matrix()
+            except Exception: continue
+            for i in range(R.rows):
+                c=[int(R[i,k]) for k in range(m+1)]
+                p=np.trim_zeros(np.array(c[::-1],dtype=float),'f')
+                if len(p)>=2: out.append(p if p[0]>0 else -p)
+    return out
 def colgen_round(lp,P):
     at=lp.atoms(); best=[]
-    T=targeted(at)+lll_candidates(at)
+    T=targeted(at)+lll_candidates(at)+cheb_candidates(at)
     for p in T:
         v=0.0
         for t,u in at:
