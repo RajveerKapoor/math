@@ -34,3 +34,16 @@ Per-vertex growth rates on random d-regular graphs (`results/`):
 (Limits for τ are McKay's (d−1)^{d−1}/(d(d−2))^{d/2−1}.)
 
 **Observation.** For 4-regular graphs of large girth, the totally cyclic count, about 3.485ⁿ, beats the spanning-tree count, 3.375ⁿ·poly(n), by only about 3% per vertex. Acyclic orientations, about 3.29ⁿ, lose to spanning trees asymptotically. This is the tightest regime we saw. Graphs with average degree near 4 but irregular degrees, for example mixing degrees 3 and 5, would be the natural place to look for a graph counterexample. We did not pursue this further.
+
+## Biregular and mixed-degree graphs (where the margin is thinnest)
+Exact counts for small graphs are in `results/biregular_mixed_exact.txt`. Asymptotic spanning-tree rates come from sparse log-determinants of large random (a,b)-biregular graphs with n ≈ 2–4·10³ (`code/treerate*.py`). The totally cyclic rate uses the heuristic 2^{m/n}·∏(1 − 2^{1−d})^{share}, which matches the exact values within about 1% where we can check.
+
+| family | τ-rate (asymptotic) | totally cyclic rate | acyclic rate (exact, n ≈ 16–18; still increasing) |
+|---|---|---|---|
+| (3,5)-biregular | ≈ 3.04 | ≈ 2.99 (**below τ**) | ≈ 3.11 |
+| (3,6)-biregular | ≈ 3.24 | ≈ 3.265 (exact) | ≈ 3.27 |
+| (3,7)-biregular | ≈ 3.37 | ≈ 3.49 | n/a |
+| 4-regular | ≈ 3.37 | ≈ 3.485 | ≈ 3.29 (**below τ**) |
+
+So in each family at least one orientation count beats spanning trees, but by margins as small as about 1% per vertex. The totally cyclic rate drops below τ for (3,5), while acyclic orientations drop below τ for 4-regular graphs.
+A graph counterexample, if one exists, would plausibly come from a degree distribution where both cross below τ simultaneously. We did not find one. Proving a lower bound on acyclic-orientation growth rates for such families would be the next step.

@@ -1,0 +1,13 @@
+bireg(3,6) K????An\vqZo n=12 tau=248832 acyc=888806 strong=1.47081e+06 max/tau=5.911 tau^1/n=2.8162 acyc^1/n=3.1314 strong^1/n=3.2656
+bireg(3,6) Q???????????uSTRO\`x_wk?mK? n=18 tau=2.15568e+08 acyc=1.83382e+09 strong=1.77295e+09 max/tau=8.507 tau^1/n=2.9039 acyc^1/n=3.2706 strong^1/n=3.2645
+bireg(2,6) K??????{Y^Vo n=12 tau=3456 acyc=83618 strong=470 max/tau=24.2 tau^1/n=1.9719 acyc^1/n=2.5715 strong^1/n=1.6698
+bireg(3,5) O???????EFXQf_H[NA@j? n=16 tau=9.06147e+06 acyc=7.65487e+07 strong=3.93016e+07 max/tau=8.448 tau^1/n=2.7216 acyc^1/n=3.1099 strong^1/n=2.9830
+mix(3,5) MCOOOH@GuDscKSAX_ n=14 tau=2.31184e+06 acyc=8.50745e+06 strong=2.18863e+07 max/tau=9.467 tau^1/n=2.8482 acyc^1/n=3.1260 strong^1/n=3.3442
+mix(3,6) MEH?@A`_W\_mArSt_ n=14 tau=1.03494e+07 acyc=1.75747e+07 strong=4.59146e+08 max/tau=44.36 tau^1/n=3.1700 acyc^1/n=3.2922 strong^1/n=4.1563
+mix(3,7) M??CD@PFpRk\pLFY_ n=14 tau=3.17944e+07 acyc=3.44521e+07 strong=4.08641e+09 max/tau=128.5 tau^1/n=3.4346 acyc^1/n=3.4544 strong^1/n=4.8587
+mix(3,5) O_@?aaCGHSp_GAC[`CoCl n=16 tau=1.97604e+07 acyc=9.21309e+07 strong=2.3871e+08 max/tau=12.08 tau^1/n=2.8575 acyc^1/n=3.1461 strong^1/n=3.3390
+mix(3,6) O?O_CACAISUICmPcaDhBp n=16 tau=1.11605e+08 acyc=2.74069e+08 strong=5.15508e+09 max/tau=46.19 tau^1/n=3.1841 acyc^1/n=3.3680 strong^1/n=4.0459
+mix(3,7) O?O??_Ch?|eEQYoHcU{Fi n=16 tau=4.42284e+08 acyc=5.39526e+08 strong=9.60363e+10 max/tau=217.1 tau^1/n=3.4702 acyc^1/n=3.5136 strong^1/n=4.8574
+mix(3,5) Q@O?C_?iAOOGOI@i?aWDLHB?QSG n=18 tau=1.848e+08 acyc=1.13754e+09 strong=2.57888e+09 max/tau=13.95 tau^1/n=2.8791 acyc^1/n=3.1850 strong^1/n=3.3332
+mix(3,6) Q@OGO??DqB?BPhc?CBl?Q_PS?fw n=18 tau=1.45598e+09 acyc=3.87223e+09 strong=1.21662e+11 max/tau=83.56 tau^1/n=3.2290 acyc^1/n=3.4093 strong^1/n=4.1290
+mix(3,7) QO??O_?JMCQB?ZABgIYHBHDSQIw n=18 tau=6.74688e+09 acyc=1.04139e+10 strong=2.28286e+12 max/tau=338.4 tau^1/n=3.5161 acyc^1/n=3.6019 strong^1/n=4.8594
