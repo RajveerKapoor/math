@@ -26,3 +26,5 @@ d=4: PROVED - max certified P(X<-sqrt(d-1)) = 0.49979968 over 11 intervals
 d=8: PROVED - max certified P(X<-sqrt(d-1)) = 0.49944017 over 5 intervals
 d=14: PROVED - max certified P(X<-sqrt(d-1)) = 0.49979126 over 4 intervals
 d=15: PROVED - max certified P(X<-sqrt(d-1)) = 0.49989481 over 4 intervals
+d=20: PROVED - max certified P(X<-sqrt(d-1)) = 0.49966589 over 4 intervals
+d=29: PROVED - max certified P(X<-sqrt(d-1)) = 0.49997872 over 6 intervals

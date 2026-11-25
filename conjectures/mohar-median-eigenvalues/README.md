@@ -1,8 +1,8 @@
 # Mohar's median-eigenvalue conjecture (HOMO–LUMO), maximum degree d
 
 **Status: PARTIAL PROGRESS — NEW THEOREM (computer-assisted; priority uncertain, see below).**
-* **Proved here: 59 of the 64 values of d that were open, including d = 4** (Acharya–Jiang–Zhang's Conjecture 6.1, the case they singled out). For d ∈ {4, 7, 8, 9, 13, 14, 15, 16, 18, 19, 21, 22, 23, 24, 25, 27, 28, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41} and for **every d with 42 ≤ d ≤ 74**, every graph of maximum degree ≤ d has median eigenvalues ≥ −√(d−1).
-* Combined with Acharya–Jiang–Zhang (2026), **Mohar's conjecture holds for every d ≥ 3 except possibly d ∈ {6, 11, 12, 20, 29}**. Certification of most of these remaining ten is in progress (see the end of this file).
+* **Proved here: 61 of the 64 values of d that were open, including d = 4** (Acharya–Jiang–Zhang's Conjecture 6.1, the case they singled out). For d ∈ {4, 7, 8, 9, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41} and for **every d with 42 ≤ d ≤ 74**, every graph of maximum degree ≤ d has median eigenvalues ≥ −√(d−1).
+* Combined with Acharya–Jiang–Zhang (2026), **Mohar's conjecture holds for every d ≥ 3 except possibly d ∈ {6, 11, 12}**. Certification of most of these remaining ten is in progress (see the end of this file).
 
 ## The conjecture
 Let G have n vertices, maximum degree ≤ d, and adjacency eigenvalues λ₁ ≥ … ≥ λₙ. The median eigenvalues are λ_h and λ_ℓ, with h = ⌊(n+1)/2⌋ and ℓ = ⌈(n+1)/2⌉.
@@ -62,7 +62,7 @@ with yⱼ ≥ 0, c₃ ≤ 0 and c₄ ≤ 0. Then for every admissible spectrum,
 
 The margins are small (down to 8.8·10⁻⁷ at d = 64) but fully accounted for: every quantity in the bound is either exact or rigorously enclosed.
 
-**Theorem (computer-assisted).** Let d ∈ {4, 7, 8, 9, 13, 14, 15, 16, 18, 19, 21, 22, 23, 24, 25, 27, 28, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41} ∪ {42, …, 74}. Then every graph of maximum degree at most d satisfies λ_{⌈(n+1)/2⌉} ≥ −√(d−1). Together with Acharya–Jiang–Zhang, Mohar's conjecture holds for all d ≥ 3 except possibly d ∈ {6, 11, 12, 20, 29}.
+**Theorem (computer-assisted).** Let d ∈ {4, 7, 8, 9, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41} ∪ {42, …, 74}. Then every graph of maximum degree at most d satisfies λ_{⌈(n+1)/2⌉} ≥ −√(d−1). Together with Acharya–Jiang–Zhang, Mohar's conjecture holds for all d ≥ 3 except possibly d ∈ {6, 11, 12}.
 
 **Note on the polynomial families.** Small d need larger integer-polynomial pools: quadratics with constant term up to about 8d, and polynomials of degree up to 7. Some useful constraints are non-monic, e.g. 2x² + x − 34. Candidates targeted at clusters of the current extremal measure also help.
 
