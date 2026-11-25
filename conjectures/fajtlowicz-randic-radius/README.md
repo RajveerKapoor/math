@@ -1,6 +1,6 @@
 # Fajtlowicz's Randić-index/radius conjecture (Graffiti, 1988)
 
-**Status: PARTIAL PROGRESS (a reduction plus computations). NOT solved.**
+**Status: PARTIAL PROGRESS (reductions + computations; verified for n ≤ 11). NOT solved.**
 
 ## Statement
 Randić index: R(G) = Σ_{uv∈E} (d_u d_v)^{−1/2}. Radius r(G), diameter d(G).
@@ -23,6 +23,29 @@ Stronger form (Caporossi–Hansen 2000): R(G) ≥ r(G) for all connected G excep
    * the harmonic index H also satisfies H ≥ r − 1 (min slack 5/6);
    * R ≥ d/2 holds, with min slack √2 − 1;
    * the "hard" class d ≤ 2r − 3 is rare: 0, 1, 4, 39 and 500 graphs for n = 5, …, 9. All of them satisfy even the stronger **R ≥ r**, with equality only for even cycles.
+
+## Update (2026-11-25): the R′ route and the "bag" frontier
+Let R′(G) = Σ_{uv∈E} 1/max(d_u, d_v) ≤ R(G). Dvořák–Lidický–Škrekovski (DLS) prove R′(G) ≥ d(G)/2. Cygan–Pilipczuk–Škrekovski (CPS, MATCH 67 (2012); IMFM preprint 1141, 2011) prove R′(G) ≥ r(G) − 1/2 for chemical graphs (Δ ≤ 4). Since R ≥ R′, the inequality
+
+> **(★)** R′(G) ≥ r(G) − 1/2 for every connected graph G
+
+would imply Fajtlowicz's conjecture.
+
+**CPS's reduction (their Sections 3–5, which work for any Δ).** A minimal counterexample to (★) is a tree of "bags" joined by paths. Their proof uses Δ ≤ 4 only in Proposition 4.3. So (★), and hence Fajtlowicz's conjecture, follows from:
+
+> **Bag conjecture (CPS Prop. 4.3 without the degree bound).** Let H be a *bag*: deleting the leaves of H leaves a bridgeless graph C = C(H) on ≥ 3 vertices (the core); every vertex has at most one leaf neighbour; and deleting any edge of C strictly increases R′(H). Then R′(H) ≥ r(C) + 1.
+
+CPS write that the general case "eluded us". We found no later resolution in literature searches up to Nov 2026. **So this is now the precise open frontier.**
+
+### New computations (this session)
+* **(★) holds for every connected graph with n ≤ 11.** That is 1 006 700 565 graphs at n = 11 (`code/rr.c`, `results/rprime_vs_radius_n11.txt`). Hence **Fajtlowicz's conjecture holds for all graphs with n ≤ 11**, improving the n ≤ 10 verification of You–Liu. The minimum of R′ − r is exactly −1/2, attained only in the classes (r, d) with d = 2r − 1 and in (2, 3).
+* **The bag conjecture holds for every bag whose core has ≤ 9 vertices.** There are 1, 5, 12, 80, 504 and 5 468 bags for cores of 4, …, 9 vertices (`code/bags2.c`, `results/bags_cores_le9.txt`). The minimum slack R′(H) − r(C) − 1 is 0. It is attained only by K_{2,3} with a leaf at each of its five vertices. For 9-vertex cores the minimum slack is already 1.
+* **One-step reduction lemma, verified but not proved.** For every graph with d ≤ 2r − 2 there is a "safe move": deleting a non-bridge edge, or a non-cut vertex, without increasing R′ or decreasing r. Checked on all graphs with n ≤ 10 (3.9 M graphs with d ≤ 2r − 2) and on about 74k structured or random graphs with ≤ 32 vertices (`code/onestep.c`, `code/fam*.py`). If proved, this lemma together with DLS (applied after the moves reach d ≥ 2r − 1) would prove (★).
+* **Proved (our Lemma P).** Suppose a vertex b has two pendant trees and the deepest vertex ℓ₂ of the shallower one is radius-critical, i.e. r(G − ℓ₂) < r(G). Then d(G) ≥ 2r(G) − 1. (Proof sketch: the centre certifying criticality of ℓ₂ must lie in the deeper pendant tree S₁. Then the rest of the graph lies within distance depth(ℓ₂) of b, so G has the same eccentricities on S₁ ∪ {b} as the tree S₁ ∪ {b} plus a pendant path. Compare that tree's radius and diameter.) Consequence: in a graph with no safe move and d ≤ 2r − 2, every pendant tree is a path and each vertex carries at most one. This is consistent with CPS's Lemma 3.2.
+
+### Natural strengthenings that are FALSE (checked by computer)
+* R′(G) ≥ (γ_c(G) + 1)/2, where γ_c is the connected domination number. This would imply (★) because r ≤ ⌊γ_c/2⌋ + 1. Counterexample: `G?`FEc` (n = 8, edges 04 06 07 15 16 17 26 37 67), with γ_c = 4 and R′ = 29/12 < 5/2.
+* For bags, R′(H) ≥ d(C) + 1. Counterexample: core `DF{` with three leaves, R′ − d(C) − 1 = −1/4.
 
 ## What remains open
 Prove R ≥ r − 1 for connected graphs with d ≤ 2r − 3. For self-centred graphs (d = r) this asks for R ≥ d − 1, about twice the Dvořák–Lidický–Škrekovski bound.
