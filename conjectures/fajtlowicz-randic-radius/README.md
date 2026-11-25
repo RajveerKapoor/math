@@ -62,6 +62,21 @@ Suppose G₀ is a minimal counterexample consisting of a single bridgeless compo
 *A proved mechanism behind Lemma C (dominated pairs).* Suppose x ≠ x′ are leaf bases with N_C(x) ⊆ N_C[x′]. Then every vertex c ≠ x satisfies d(c, x) ≥ d(c, x′). So the leaf at x′ is never the *unique* farthest vertex from a centre c ≠ x. If r(H) ≥ 3, c = x cannot be a centre that witnesses it either, so that leaf is not radius-critical. Such a pair exists in all but 9 of the 6 070 bags with cores of ≤ 9 vertices (`code/dompair.c`). In the 9 exceptions, a non-critical leaf exists for a different reason: the far set of every relevant centre contains two leaf bases.
 **If Lemma C holds, then a minimal counterexample cannot be a single bridgeless component plus single leaves.** (An earlier version claimed more, namely all graphs with one bridgeless component. That claim relied on the incorrect part of item 3 and is withdrawn.) The case of longer pendant paths, and the case of several bags, still need the CPS bag inequality or a new argument.
 
+### A sharper sufficient condition: "Theorem D" (conjectured; would imply the bag conjecture)
+For a bag H with core C, S = set of leaf bases and d = degrees in H:
+
+> **Theorem D (conjectured).** If |C| ≥ 5, then R′(H) ≥ γ_c(C)/2 + 2. Here γ_c is the connected domination number of the core, equivalently |C| minus the maximum number of leaves of a spanning tree of C.
+
+*Why it suffices (proved).* Take a minimum connected dominating set Q of C, a spanning tree of C[Q], and attach every other vertex as a leaf. This tree has diameter ≤ |Q| + 1, so r(C) ≤ ⌈(γ_c + 1)/2⌉ ≤ γ_c/2 + 1. Hence Theorem D gives the bag inequality R′(H) ≥ r(C) + 1. The single bag with |C| = 4 satisfies the bag inequality directly, with slack 5/12. **So Theorem D ⇒ CPS bag conjecture ⇒ (★) ⇒ Fajtlowicz's conjecture.**
+
+*Equivalent local form.* Use R′(H) = |C|/2 + ½ Σ_{w∈S} 1/d_w − ½ Σ_{uv∈E(C)} |1/d_u − 1/d_v|. Then Theorem D reads L_max(C) + Σ_{w∈S} 1/d_w ≥ 4 + Σ_{uv∈E(C)} |1/d_u − 1/d_v|. It is exactly tight on K_{2,3} with five leaves, and trivial whenever R′(H) ≥ |C|/2 + 1.
+
+*Evidence* (`results/theoremD_evidence.txt`):
+* It holds for all bags with 5 ≤ |C| ≤ 9. The minimum slack is 0, 2/3, 1.10, 1.33 and 1.83 for |C| = 5, …, 9.
+* It holds for about 26 000 random bags with cores of ≤ 14 vertices; worst slack 2/3 (`code/randbag2.py`).
+* It holds under much weaker hypotheses than the bag axioms. Assume only that (LM) no core vertex is locally minimal in H and (A33) no two degree-3 vertices are adjacent. Then it holds for all 2-edge-connected cores with 5–8 vertices (55 853 configurations at |C| = 8). Dropping (A33) gives failures only at |C| = 5. Dropping (LM) gives many failures (`code/dagger4.c`).
+* The two obvious explicit constructions of a small connected dominating set do **not** suffice; both are in `code/qcons.py`. Any proof must produce near-optimal trees, since the inequality is tight on K_{2,3}.
+
 ### Natural strengthenings that are FALSE (checked by computer)
 * R′(G) ≥ (γ_c(G) + 1)/2, where γ_c is the connected domination number. This would imply (★) because r ≤ ⌊γ_c/2⌋ + 1. Counterexample: `G?`FEc` (n = 8, edges 04 06 07 15 16 17 26 37 67), with γ_c = 4 and R′ = 29/12 < 5/2.
 * For bags, R′(H) ≥ d(C) + 1. Counterexample: core `DF{` with three leaves, R′ − d(C) − 1 = −1/4.
