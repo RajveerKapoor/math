@@ -110,7 +110,7 @@ The base case is n = 6, verified. On every connected graph with ≤ 9 vertices, 
 * subdivision vertices have no dominated partners;
 * every edge deletion raises R′.
 
-The inequality itself holds there with large slack (γ_c ≤ 9 against 2R′ − 4 = 12.67). So a proof needs multi-vertex moves or a global argument.
+The inequality itself holds there with large slack (γ_c = 8 against 2R′ − 4 = 12.67, verified by computer). So a proof needs multi-vertex moves or a global argument.
 
 ### A pointed version: "Theorem F" (conjectured; bag-specific)
 > **Theorem F (conjectured).** In every bag H, for *every* vertex z of maximum degree, R′(H) ≥ ecc_C(z) + 1.
