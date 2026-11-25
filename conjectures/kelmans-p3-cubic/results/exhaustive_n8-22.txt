@@ -7,3 +7,8 @@ n=18: cubic 41301, 3-connected 30468; violations: z1=0 z3=0 z8=0 z7=0 f1=0 f2=0 
 n=20: cubic 154578, 3-connected 117316; violations: z1=0 z3=0 z8=0 z7=0 f1=0 f2=0 t2=0
 cubic 155603, 3-connected 124468; violations: z1=0 z3=0 z8=0 z7=0 f1=0 f2=0 t2=0
 cubic 200308, 3-connected 154366; violations: z1=0 z3=0 z8=0 z7=0 f1=0 f2=0 t2=0
+n=22 (f1 only; 4 parts):
+cubic 1376411, 3-connected 1003377; violations: z1=0 z3=0 z8=0 z7=0 f1=0 f2=0 t2=0
+cubic 2078782, 3-connected 1555792; violations: z1=0 z3=0 z8=0 z7=0 f1=0 f2=0 t2=0
+cubic 1716645, 3-connected 1458938; violations: z1=0 z3=0 z8=0 z7=0 f1=0 f2=0 t2=0
+cubic 2147609, 3-connected 1891185; violations: z1=0 z3=0 z8=0 z7=0 f1=0 f2=0 t2=0
