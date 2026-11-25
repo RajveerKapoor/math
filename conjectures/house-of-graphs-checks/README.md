@@ -15,6 +15,6 @@ The [House of Graphs](https://houseofgraphs.org) holds 30 161 curated "interesti
 | Barnette (3-connected cubic bipartite planar ⇒ Hamiltonian) | 70 such graphs | all Hamiltonian | `code/hamconj.py`, `results/barnette_sheehan_matthews_sumner.txt` |
 | Sheehan (4-regular Hamiltonian ⇒ a second Hamiltonian cycle) | 843 Hamiltonian 4-regular graphs with ≤ 120 vertices | every one has a second Hamiltonian cycle (CP-SAT with the first cycle forbidden) | same |
 | Matthews–Sumner (4-connected claw-free ⇒ Hamiltonian) | 744 4-connected claw-free graphs with ≤ 150 vertices | all Hamiltonian | same |
-| Akiyama–Watanabe (bipartite planar ⇒ induced forest ≥ 5n/8) | bipartite planar graphs with 8 ≤ n ≤ 120 | see `results/akiyama_watanabe.txt` | `code/aw_hog.py` |
+| Akiyama–Watanabe (bipartite planar ⇒ induced forest ≥ 5n/8) | bipartite planar graphs with 8 ≤ n ≤ 120 | INCOMPLETE: the run hit its 2-hour limit before finishing. It printed no violation and no uncertified graph for the graphs it reached, but it logged no progress, so coverage is unknown | `code/aw_hog.py` |
 
 All exact claims rest on exact solvers: CP-SAT feasibility or optimality, or exhaustive DFS. A "no violation" therefore means each inequality was certified for each graph, not merely estimated.

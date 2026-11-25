@@ -1,0 +1,9 @@
+== n=11 e<=16
+graphs=1272144  (k=1:0 k=2:0) at-most-3:1272136  needs4:0 needs5:0 needs6:0  not-decomposable-with-6:8 undecided:0
+== n=12 e<=17
+graphs=7543962  (k=1:0 k=2:0) at-most-3:7543950  needs4:0 needs5:0 needs6:0  not-decomposable-with-6:12 undecided:0
+== n=13 e<=18
+graphs=42198052  (k=1:0 k=2:0) at-most-3:42198036  needs4:0 needs5:0 needs6:0  not-decomposable-with-6:16 undecided:0
+== n=14 e<=19
+graphs=109163179  (k=1:0 k=2:0) at-most-3:109163179  needs4:0 needs5:0 needs6:0  not-decomposable-with-6:0 undecided:0
+done

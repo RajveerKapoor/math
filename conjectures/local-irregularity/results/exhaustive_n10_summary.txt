@@ -1,0 +1,1 @@
+graphs=11716571  (k=1:0 k=2:0) at-most-3:11716455  needs4:1 needs5:0 needs6:0  not-decomposable-with-6:6 undecided:109

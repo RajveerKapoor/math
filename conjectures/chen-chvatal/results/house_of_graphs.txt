@@ -1,0 +1,1 @@
+tested 29720 no-universal-line 17715 violations 0 min(lines-n) (1, '276', 5, 6)
