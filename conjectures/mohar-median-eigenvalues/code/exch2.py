@@ -21,9 +21,29 @@ def targeted(at, maxk=6, maxdeg=4):
                 p=np.round(k*base)
                 if p[0]!=0: out.append(p)
     return out
+def lll_candidates(at, degs=(3,4,5,6,7,8,9,10), scales=(1e3,1e4,1e5)):
+    from sympy.polys.matrices import DomainMatrix
+    from sympy import ZZ
+    xs=np.array([t for t,u in at]); ws=np.sqrt(np.array([u for t,u in at]))
+    out=[]
+    for m in degs:
+        for S in scales:
+            rows=[]
+            for j in range(m+1):        # coefficient of x^j
+                rows.append([1 if k==j else 0 for k in range(m+1)]+[int(round(S*w*x**j)) for x,w in zip(xs,ws)])
+            try:
+                R=DomainMatrix([[ZZ(v) for v in r] for r in rows],(m+1,m+1+len(xs)),ZZ).lll().to_Matrix()
+            except Exception:
+                continue
+            for i in range(R.rows):
+                c=[int(R[i,k]) for k in range(m+1)]
+                if any(c[1:]) and c[-1]!=0 or any(c):
+                    p=np.array(c[::-1],dtype=float); p=np.trim_zeros(p,'f')
+                    if len(p)>=2: out.append(p if p[0]>0 else -p)
+    return out
 def colgen_round(lp,P):
     at=lp.atoms(); best=[]
-    T=targeted(at)
+    T=targeted(at)+lll_candidates(at)
     for p in T:
         v=0.0
         for t,u in at:

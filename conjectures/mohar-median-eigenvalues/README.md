@@ -1,8 +1,8 @@
 # Mohar's median-eigenvalue conjecture (HOMO–LUMO), maximum degree d
 
 **Status: PARTIAL PROGRESS — NEW THEOREM (computer-assisted; priority uncertain, see below).**
-* **Proved here: 54 of the 64 values of d that were open.** For d ∈ {7, 9, 13, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41} and for **every d with 42 ≤ d ≤ 74**, every graph of maximum degree ≤ d has median eigenvalues ≥ −√(d−1).
-* Combined with Acharya–Jiang–Zhang (2026), **Mohar's conjecture holds for every d ≥ 3 except possibly d ∈ {4, 6, 8, 11, 12, 14, 15, 20, 23, 29}**. Certification of most of these remaining ten is in progress (see the end of this file).
+* **Proved here: 56 of the 64 values of d that were open, including d = 4** (Acharya–Jiang–Zhang's Conjecture 6.1, the case they singled out). For d ∈ {4, 7, 9, 13, 16, 18, 19, 21, 22, 23, 24, 25, 27, 28, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41} and for **every d with 42 ≤ d ≤ 74**, every graph of maximum degree ≤ d has median eigenvalues ≥ −√(d−1).
+* Combined with Acharya–Jiang–Zhang (2026), **Mohar's conjecture holds for every d ≥ 3 except possibly d ∈ {6, 8, 11, 12, 14, 15, 20, 29}**. Certification of most of these remaining ten is in progress (see the end of this file).
 
 ## The conjecture
 Let G have n vertices, maximum degree ≤ d, and adjacency eigenvalues λ₁ ≥ … ≥ λₙ. The median eigenvalues are λ_h and λ_ℓ, with h = ⌊(n+1)/2⌋ and ℓ = ⌈(n+1)/2⌉.
@@ -56,12 +56,13 @@ with yⱼ ≥ 0, c₃ ≤ 0 and c₄ ≤ 0. Then for every admissible spectrum,
 ## Results (`certificates/cert3_d*.json`, `results/final_check_*.txt`)
 | d | certified max P(X < −√(d−1)) over s ∈ [d−1, d] |
 |---|---|
-| 7, 9, 13, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30–36, 38–41 | 0.4995–0.4999990 (each in `results/final_check_small.txt`) |
+| 4 | 0.4997997 (11 s-intervals; integer polynomials up to degree 5) |
+| 7, 9, 13, 16, 18, 19, 21–25, 27, 28, 30–36, 38–41 | 0.4995–0.4999990 (each in `results/final_check_small.txt`) |
 | 42–49, 51–64, 66–74 | between 0.4996 and 0.4999991 (each listed in `results/final_check_42_74.txt`) |
 
 The margins are small (down to 8.8·10⁻⁷ at d = 64) but fully accounted for: every quantity in the bound is either exact or rigorously enclosed.
 
-**Theorem (computer-assisted).** Let d ∈ {7, 9, 13, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41} ∪ {42, …, 74}. Then every graph of maximum degree at most d satisfies λ_{⌈(n+1)/2⌉} ≥ −√(d−1). Together with Acharya–Jiang–Zhang, Mohar's conjecture holds for all d ≥ 3 except possibly d ∈ {4, 6, 8, 11, 12, 14, 15, 20, 23, 29}.
+**Theorem (computer-assisted).** Let d ∈ {4, 7, 9, 13, 16, 18, 19, 21, 22, 23, 24, 25, 27, 28, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41} ∪ {42, …, 74}. Then every graph of maximum degree at most d satisfies λ_{⌈(n+1)/2⌉} ≥ −√(d−1). Together with Acharya–Jiang–Zhang, Mohar's conjecture holds for all d ≥ 3 except possibly d ∈ {6, 8, 11, 12, 14, 15, 20, 29}.
 
 **Note on the polynomial families.** Small d need larger integer-polynomial pools: quadratics with constant term up to about 8d, and polynomials of degree up to 7. Some useful constraints are non-monic, e.g. 2x² + x − 34. Candidates targeted at clusters of the current extremal measure also help.
 
@@ -76,3 +77,9 @@ gcc -O2 -o verify code/verify.c -lm
 python3 code/final_check.py 'certificates/cert3_d*.json'     # independent re-verification of all certificates
 python3 code/certify3.py <d>                                    # regenerate certificates for one d (LP + exchange + checks)
 ```
+
+## d = 14, 15 (where the method currently stalls)
+* For d = 15 the refined LP bound is below 1/2 for every average degree s ≤ 14.995 (0.499928 at s = 14.995), but **0.500007 at s = 15**.
+* For d = 14 it fails only for s ≥ 13.99.
+* So the only graphs not covered there are regular or nearly regular. The extremal measure mimics a 15-regular graph on about 217 vertices whose eigenvalues lie in three narrow bands, at −3.80…−3.76, ≈3.17 and ≈4.17.
+* Larger polynomial pools, degree-10 LLL-generated polynomials and the closed-5-walk identity tr A⁵ = 10c₅ + 30t + 10Σ_T Σ_{v∈T}(d_v − 2) did not move this value.
