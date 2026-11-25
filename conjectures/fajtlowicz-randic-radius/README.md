@@ -77,7 +77,15 @@ For a bag H with core C, S = set of leaf bases and d = degrees in H:
 * It holds under much weaker hypotheses than the bag axioms. Assume only that (LM) no core vertex is locally minimal in H and (A33) no two degree-3 vertices are adjacent. Then it holds for all 2-edge-connected cores with 5–8 vertices (55 853 configurations at |C| = 8). Dropping (A33) gives failures only at |C| = 5. Dropping (LM) gives many failures (`code/dagger4.c`).
 * The two obvious explicit constructions of a small connected dominating set do **not** suffice; both are in `code/qcons.py`. Any proof must produce near-optimal trees, since the inequality is tight on K_{2,3}.
 
-### An even more local sufficient condition: "Theorem E" (conjectured)
+### An even more local sufficient condition: "Theorem E" — **FALSE (retracted 2026-11-25)**
+> **Retraction.** Theorem E below is false, even for bags. Counterexample (`code/twolevel.py`):
+> * take a hub p with a leaf, adjacent to q₁, …, q₁₀;
+> * join each cyclically consecutive pair q_i, q_{i+1} by 5 "ears" q_i–x–q_{i+1}, each x carrying a leaf.
+>
+> This is a genuine bag with 61 core vertices. Its slack in Theorem E is −0.485. The analogous bags with (t, k) = (12, 6), (14, 7), (16, 8) have slack −3.85, −8.53, −14.55. The reason: every 2-packing holds only one of p, q₁, …, q_t, so the star bonus grows like t, while the degree-irregularity cost grows like t·k.
+> These bags satisfy Theorem D comfortably (γ_c ≤ t + 1 = 11 against 2R′ − 4 = 49.5), because a spanning tree can hang every ear as a leaf. The small-case evidence below is therefore *not* a reliable indicator, and **Theorem E must not be used**. Theorems D and D\* stand as conjectures; we know of no counterexample to them.
+
+(Original, now-refuted text kept for the record:)
 Let P range over 2-packings of the core, i.e. sets of vertices pairwise at distance ≥ 3. A spanning tree containing the full stars at all vertices of P has ≥ 2 + Σ_{p∈P}(deg_C(p) − 2) leaves. So Theorem D, and hence everything above it, follows from
 
 > **Theorem E (conjectured).** Under (LM) and (A33), and in particular for every bag with |C| ≥ 5:
@@ -85,7 +93,7 @@ Let P range over 2-packings of the core, i.e. sets of vertices pairwise at dista
 
 Here deg_C(v) − 2 counts extra leaves of a star, and the edge sum is the degree irregularity of the core. This is a purely local statement about degrees and distances ≤ 2.
 *Evidence* (`code/pack.c`, `results/theoremE_evidence.txt`): it holds for **all** 2-edge-connected cores with 5–9 vertices under (LM) + (A33). That is 2 637 766 configurations at |C| = 9, and every bag is among them. The minimum slack is 1/3 for |C| = 6, …, 9, so it does not grow, and infinite tight-ish families may exist. Over bags alone the minimum slack is 0, 2/3, 1/2, 2/3 and 5/6 for |C| = 5, …, 9.
-**Chain of implications:** Theorem E ⇒ Theorem D ⇒ CPS bag conjecture ⇒ (★) R′ ≥ r − 1/2 ⇒ Fajtlowicz's conjecture R ≥ r − 1. Each arrow is proved, the third by CPS Sections 3–5. Only Theorem E (or D) remains open.
+**Chain of implications:** Theorem D ⇒ CPS bag conjecture ⇒ (★) R′ ≥ r − 1/2 ⇒ Fajtlowicz's conjecture R ≥ r − 1. Each arrow is proved, the second by CPS Sections 3–5. (The extra step "Theorem E ⇒ Theorem D" is valid, but Theorem E is false; see the retraction above.)
 
 ### The cleanest formulation found: D* (conjectured; a statement about *all* connected graphs)
 > **D\* (conjectured).** Let C be any connected graph with n ≥ 7 vertices, and S ⊆ V(C). Let H be C with one pendant leaf added at each vertex of S. Suppose (LM) every core vertex outside S has a core neighbour of strictly smaller H-degree. Then **γ_c(C) ≤ 2R′(H) − 4**.
