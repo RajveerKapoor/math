@@ -1,6 +1,6 @@
 # Kelmans' problem / Akiyama–Kano conjecture: 3-vertex path factors in 3-connected cubic graphs
 
-**Status: PARTIAL PROGRESS. (P) and the Akiyama–Kano conjecture are verified for all 3-connected cubic graphs with ≤ 30 vertices. NOT solved.**
+**Status: PARTIAL PROGRESS. (P) is verified for all 3-connected cubic graphs with ≤ 32 vertices, so the Akiyama–Kano conjecture holds for all orders below 36 (cubic orders divisible by 3 are 6, 12, …, 30, 36). NOT solved.**
 
 ## Statement
 Let λ(G) be the maximum number of vertex-disjoint 3-vertex paths in G (a *Λ-packing*). Call a Λ-packing covering every vertex a *Λ-factor* (P₃-factor).
@@ -40,7 +40,7 @@ If (P) holds, then **Reed's domination conjecture γ(G) ≤ ⌈n/3⌉ holds for 
 5. **Complete verification up to 30 vertices.** The House of Graphs search returns exactly **1** non-traceable 3-connected cubic graph on 28 vertices and exactly **9** on 30 vertices. These match the complete counts in arXiv:1806.04451. House of Graphs stores canonical forms, so distinct IDs are non-isomorphic graphs. All 10 satisfy (P); the nine 30-vertex graphs have P₃-factors and satisfy (z3). Combined with item 1:
    > **(P) holds for every 3-connected cubic graph with at most 30 vertices.** In particular, the Akiyama–Kano conjecture (a P₃-factor exists when 3 | n) holds for all 3-connected cubic graphs on ≤ 30 vertices.
 
-   At 32 vertices we have only 41 of the 126 non-traceable 3-connected cubic graphs: 32 from House of Graphs and 37 from substitutions, overlapping in 28. All of them satisfy (P).
+   *(Superseded by item 8: the 32-vertex case is now complete as well.)*
 
 6. **The entire House of Graphs database.** All **8 471** 3-connected cubic graphs among its 30 161 graphs satisfy (P), checked by exact CP-SAT feasibility (`code/kel_hog.py`, `results/hog_all_3conn_cubic_P.txt`).
 7. **Corollary for Reed's domination conjecture (3-connected cubic case; priority uncertain).** A traceable cubic graph has γ ≤ ⌈n/3⌉: take every third vertex of a Hamiltonian path. For the 10 non-traceable 3-connected cubic graphs on 28 and 30 vertices, the exact domination numbers are 8 or 9, below ⌈n/3⌉ = 10. Hence:
@@ -48,5 +48,17 @@ If (P) holds, then **Reed's domination conjecture γ(G) ≤ ⌈n/3⌉ holds for 
 
    It also holds for all 355 non-traceable 3-connected cubic graphs with ≤ 34 vertices that we have (`code/reed.py`, `results/reed_domination_nontraceable_le34.txt`).
 
+8. **Complete verification up to 32 vertices (2026-11-25).**
+   *Construction.* A **blocking fragment** is F = G′ − v, where G′ is a non-Hamiltonian cubic graph; its three *ports* are the former neighbours of v. Take a 3-connected cubic host H on 4, 6 or 8 vertices. Replace three of its vertices by blocking fragments, joining the three host edges at each replaced vertex to the three ports in every one of the 3! orders. Keep the results that are 3-connected.
+   *Lemma (every such graph is non-traceable; elementary).* Suppose a Hamiltonian path Q of G has no end inside a fragment F. Then Q meets F in subpaths that enter and leave through ports. There are only 3 ports, so Q meets F in a single subpath, which is a Hamiltonian path of F between two ports a, b. Adding v gives a Hamiltonian cycle a…b v a of G′, a contradiction. So each of the three fragments contains an end of Q. A path has only two ends, so no Hamiltonian path exists.
+   *Fragments used (`code/frags.py`, `results/blocking_fragments_le13.txt`).* All non-Hamiltonian 3-connected cubic graphs on 10, 12 and 14 vertices: 1, 1 and 4 graphs, decided by CP-SAT `AddCircuit`. Removing one vertex from each vertex orbit gives 25 fragments, of orders 9 (1 fragment), 11 (3) and 13 (21). On ≤ 32 vertices, three fragments of order ≥ 9 leave room only for size patterns (9,9,9) on 8-vertex hosts, (9,9,11) on 6-vertex hosts, and (9,9,13) or (9,11,11) on K₄. Order 13 is the largest fragment that can occur, which is why 14-vertex graphs G′ suffice.
+   *Result (`code/subst3.py`; canonical forms by nauty `labelg`).* The construction gives exactly **1, 9 and 126** pairwise non-isomorphic 3-connected cubic graphs on 28, 30 and 32 vertices. These are *exactly* the numbers of non-traceable 3-connected cubic graphs found by the complete enumeration of Goedgebeur–Ozeki–Van Cleemput–Wiener (arXiv:1806.04451). Each constructed graph is non-traceable by the Lemma, so each constructed list **is** the complete list. As cross-checks, the 28- and 30-vertex lists coincide with the House of Graphs sets, and all 32 House-of-Graphs graphs on 32 vertices are among our 126. The lists are in `results/nontraceable_3conn_cubic_n{28,30,32}.g6`.
+   *Check (`code/lam32.c`, exact backtracking; `results/P_t2_check_n32.txt`).* All 126 graphs on 32 vertices have λ = 10 = ⌊32/3⌋. They also satisfy Kelmans' stronger claim (t2): G − {x, y} has a Λ-factor for **every** edge xy. Hence:
+   > **(P) holds for every 3-connected cubic graph with at most 32 vertices.**
+   (The Akiyama–Kano statement concerns only orders divisible by 3. Its status is therefore unchanged: verified for orders ≤ 30, with 33 not occurring for cubic graphs and 36 the next open order.)
+   *Reed.* All 126 have γ = 9 ≤ ⌈32/3⌉ = 11 (exact CP-SAT). So **Reed's domination conjecture holds for every 3-connected cubic graph with ≤ 32 vertices.** (For the 10 graphs on 28 and 30 vertices, item 7 gives γ ∈ {8, 9}, recomputed here.)
+   *Dependence.* The completeness claim depends on the published count 126 from arXiv:1806.04451. Our list is a set of 126 distinct non-traceable graphs, so it equals the complete set whenever that count is right.
+   *Priority.* We know of no earlier statement of (P) or of Reed's bound for 3-connected cubic graphs on 32 vertices. The fragment construction itself is standard: it is how the smallest non-traceable examples are usually built, e.g. by Grünbaum, Zamfirescu and others. Priority for the observation that it is exhaustive at these orders is uncertain.
+
 ## What remains open
-(P) itself, for n ≥ 32. The next step would be the complete list of 126 non-traceable 3-connected cubic graphs on 32 vertices, and more beyond that; this needs snarkhunter plus a traceability filter.
+(P) itself, for n ≥ 34. At 34 vertices our construction (or House of Graphs, which has 313) gives many non-traceable graphs, but no published complete count is available to certify completeness. A full proof of (P) for general n is not in sight from these methods.

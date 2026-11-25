@@ -1,0 +1,1 @@
+{'barnette': [70, 0, 0], 'lovasz': [0, 0, 0], 'matthews_sumner': [744, 0, 0], 'sheehan': [843, 0, 0]}

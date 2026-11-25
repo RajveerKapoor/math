@@ -1,0 +1,28 @@
+# n=10 non-hamiltonian 3-connected cubic: 1
+# n=12 non-hamiltonian 3-connected cubic: 1
+# n=14 non-hamiltonian 3-connected cubic: 4
+ICOf@pSb? 0
+K?`@E`gFCKEO 0
+K?`@E`gFCKEO 2
+K?`@E`gFCKEO 3
+M?AA@B_HaIR?E_EO? 0
+M?AA@B_HaIR?E_EO? 1
+M?AA@B_HaIR?E_EO? 3
+M?AA@B_HaIR?E_EO? 11
+M?AA@BORCSCoEOKO? 0
+M?AA@BORCSCoEOKO? 2
+M?AA@BORCSCoEOKO? 3
+M?AA@BORCSCoEOKO? 4
+M?AA@BORCSCoEOKO? 5
+M?AA@BORCSCoEOKO? 7
+M?AA@BORCSCoEOKO? 11
+M?AA@ASqB_BO@oIO? 0
+M?AA@ASqB_BO@oIO? 1
+M?AA@ASqB_BO@oIO? 3
+M?AA@ASqB_BO@oIO? 5
+M?AA@ASqB_BO@oIO? 6
+M?AA@ASqB_BO@oIO? 12
+M?AA@_ghCoHGCgP_? 0
+M?AA@_ghCoHGCgP_? 2
+M?AA@_ghCoHGCgP_? 3
+M?AA@_ghCoHGCgP_? 5
