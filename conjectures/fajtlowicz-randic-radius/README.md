@@ -43,9 +43,18 @@ CPS write that the general case "eluded us". We found no later resolution in lit
 * **One-step reduction lemma, verified but not proved.** For every graph with d ≤ 2r − 2 there is a "safe move": deleting a non-bridge edge, or a non-cut vertex, without increasing R′ or decreasing r. Checked on all graphs with n ≤ 10 (3.9 M graphs with d ≤ 2r − 2) and on about 74k structured or random graphs with ≤ 32 vertices (`code/onestep.c`, `code/fam*.py`). If proved, this lemma together with DLS (applied after the moves reach d ≥ 2r − 1) would prove (★).
 * **Proved (our Lemma P).** Suppose a vertex b has two pendant trees and the deepest vertex ℓ₂ of the shallower one is radius-critical, i.e. r(G − ℓ₂) < r(G). Then d(G) ≥ 2r(G) − 1. (Proof sketch: the centre certifying criticality of ℓ₂ must lie in the deeper pendant tree S₁. Then the rest of the graph lies within distance depth(ℓ₂) of b, so G has the same eccentricities on S₁ ∪ {b} as the tree S₁ ∪ {b} plus a pendant path. Compare that tree's radius and diameter.) Consequence: in a graph with no safe move and d ≤ 2r − 2, every pendant tree is a path and each vertex carries at most one. This is consistent with CPS's Lemma 3.2.
 
+### Further properties of a minimal counterexample G₀ to (★) (proved here; elementary, priority uncertain)
+Take G₀ minimizing |V| + |E|. Call an operation *safe* if it yields a smaller connected graph G′ with R′(G′) − r(G′) ≤ R′(G₀) − r(G₀). A safe operation would give a smaller counterexample, so G₀ admits none.
+1. *Every non-bridge edge e satisfies R′(G₀ − e) > R′(G₀) and r(G₀ − e) = r(G₀).* For any non-bridge edge, the change in R′ is −1/max(d_u, d_v) + k_u/(d_u(d_u−1)) + k_v/(d_v(d_v−1)) ≤ 1/min(d_u, d_v) ≤ 1/2. So if deleting e raised the radius, the deletion would be safe.
+2. *Every leaf is radius-critical* (r(G₀ − ℓ) = r(G₀) − 1). Deleting a leaf never increases R′ (DLS).
+3. *Pendant trees are single leaves, attached to vertices of degree ≥ 3, at most one per vertex.* By Lemma P and (4), pendant trees are paths. If a pendant path has length ≥ 2, or a leaf hangs at a degree-2 vertex, deleting the leaf lowers R′ by exactly 1/2 and r by exactly 1. The resulting graph is a smaller counterexample.
+4. *Every cut vertex splits G₀ into exactly two components* (CPS Lemma 3.2).
+5. *d(G₀) ≤ 2r(G₀) − 2* (DLS).
+6. *Single-bag case.* Suppose G₀ is one bridgeless core B plus leaves. If r(G₀) = r(B), then a radius-critical leaf would force a centre with eccentricity < r(B) in B, which is impossible. So r(G₀) = r(B) + 1, and every leaf base w has a centre c of B with d(c, w) = r(B), where w is the only leaf base at that distance from c. Here (★) needs only **R′(G₀) ≥ r(B) + 1/2**, weaker than the CPS bag inequality. In this situation, K_{2,3} with five leaves is not a minimal counterexample, because its leaves at the degree-2 core vertices are not radius-critical.
+
 ### Natural strengthenings that are FALSE (checked by computer)
 * R′(G) ≥ (γ_c(G) + 1)/2, where γ_c is the connected domination number. This would imply (★) because r ≤ ⌊γ_c/2⌋ + 1. Counterexample: `G?`FEc` (n = 8, edges 04 06 07 15 16 17 26 37 67), with γ_c = 4 and R′ = 29/12 < 5/2.
 * For bags, R′(H) ≥ d(C) + 1. Counterexample: core `DF{` with three leaves, R′ − d(C) − 1 = −1/4.
 
 ## What remains open
-Prove R ≥ r − 1 for connected graphs with d ≤ 2r − 3. For self-centred graphs (d = r) this asks for R ≥ d − 1, about twice the Dvořák–Lidický–Škrekovski bound.
+The bag conjecture, or (★) directly; the facts above say a minimal counterexample is very rigid. (Original formulation:) Prove R ≥ r − 1 for connected graphs with d ≤ 2r − 3. For self-centred graphs (d = r) this asks for R ≥ d − 1, about twice the Dvořák–Lidický–Škrekovski bound.
