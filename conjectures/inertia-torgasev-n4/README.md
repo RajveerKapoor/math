@@ -81,6 +81,9 @@ S(16) is empty, so S(M) is empty for all M ≥ 16. By (L4), a graph with n⁻ = 
 * No circulant graph on ≤ 40 vertices violates the conjecture (`code/circ.py`); the maximum of 2n⁺ − n⁻(n⁻+1) is 0.
 
 ### 5. n⁻ = 5 (attempted, not finished)
+* **The W-family is locally maximal.** For W₅, W₆ and W₇ (21 and 28 vertices for the last two), an exhaustive Gray-code search over all 2^n neighbourhood vectors gives min bᵀA⁻¹b = 0, so no single added vertex increases n⁺ (`code/extq.c`). For W₆ the only admissible one-vertex extension with n⁻ kept at 5 is W₆ + K₁ = (16, 1, 5), and that graph has **no** admissible extension.
+* **Rigidity from n⁺(4) = 11.** Let G be a nonsingular graph with In = (p, 0, 5) and p ≥ 13. Deleting any vertex gives (p−1, 0, 5), because the alternatives (p, 0, 4) and (p−1, 1, 4) would need n⁺ ≥ 12 with n⁻ = 4. So all induced subgraphs of G down to n⁺ = 12 are nonsingular with n⁻ = 5.
+
 The same method applies to k = 5, but the nonsingular class (5, 0, 5) alone has 4.3 million reduced graphs at order 10, which is too large for this session. We know only P(5) ≥ 16 (W₆). **Determining n⁺(5) remains open.**
 
 ### 6. Mohammadian's conjecture for k = 4: n(4) = 30 (`code/ack2.c`, `code/ack3.c`)
