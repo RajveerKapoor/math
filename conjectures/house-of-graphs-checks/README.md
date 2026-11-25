@@ -1,0 +1,17 @@
+# Named conjectures tested on the entire House of Graphs database
+
+**Status: ATTEMPT (search for counterexamples). No counterexample found. These are NOT resolutions.**
+
+The [House of Graphs](https://houseofgraphs.org) holds 30 161 curated "interesting" graphs with up to 250 vertices: snarks, cages, hypohamiltonian graphs, extremal and record graphs, and so on. On 2026-11-25 we downloaded all of them through the site's public API (`/api/enquiry` with a vertex-count range query) and tested several open named conjectures. This curated set is where counterexamples to graph conjectures are often found.
+
+| Conjecture | Graphs tested | Result | Script |
+|---|---|---|---|
+| Fajtlowicz R ≥ r − 1; (★) R′ ≥ r − 1/2; Caporossi–Hansen R ≥ r (non-even-paths) | 29 723 connected | no violation; min slack 0.914 / 0 / 0 | `code/fajt_hog.py` (see the `fajtlowicz-randic-radius` folder) |
+| Kelmans / Akiyama–Kano (λ = ⌊n/3⌋ for 3-connected cubic graphs) | 8 471 3-connected cubic | no violation | `code/kel_hog.py` (see the `kelmans-p3-cubic` folder) |
+| Elphick–Linz–Wocjan (Σ_{i≤min(ω,n⁺)} λ_i² ≤ 2(1−1/ω)m) | 30 127 with edges | no violation; max LHS − RHS ≈ 6·10⁻¹² (equality cases) | `code/elw_hog.py` |
+| Reed's ω, Δ, χ conjecture (χ ≤ ⌈(ω+Δ+1)/2⌉) | 27 338 with ≤ 150 vertices | no violation; all decided (DSATUR, then CP-SAT when needed) | `code/colorconj.py` |
+| Borodin–Kostochka (Δ ≥ 9, ω ≤ Δ − 1 ⇒ χ ≤ Δ − 1) | same set, restricted to Δ ≥ 9 | no violation | `code/colorconj.py` |
+| Erdős–Gyárfás (δ ≥ 3 ⇒ a cycle of length 2^k) | 26 393 with δ ≥ 3 | no violation; every graph has a cycle of length 4, 8, 16, … found by exhaustive DFS | `code/egyarfas.py` |
+| Akiyama–Watanabe (bipartite planar ⇒ induced forest ≥ 5n/8) | bipartite planar graphs with 8 ≤ n ≤ 120 | see `results/akiyama_watanabe.txt` | `code/aw_hog.py` |
+
+All exact claims rest on exact solvers: CP-SAT feasibility or optimality, or exhaustive DFS. A "no violation" therefore means each inequality was certified for each graph, not merely estimated.

@@ -1,0 +1,1 @@
+min-degree>=3 graphs 26393 counterexamples 0 undecided 0

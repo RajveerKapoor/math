@@ -15,6 +15,7 @@ When l ≤ 2 this is the Bollobás–Nikiforov inequality. That was claimed in f
 * The companion "positive square energy" conjecture of Elphick–Wocjan (√s⁺ ≤ (1−1/ω)n) is a *different* statement. It was claimed proved in arXiv:2607.18044.
 
 ## What we did
+0. **Entire House of Graphs database** (30 127 graphs with edges, ≤ 250 vertices): no violation. The maximum of LHS − RHS is 6·10⁻¹², at equality cases (`../house-of-graphs-checks/`).
 1. **Exhaustive check, all graphs n ≤ 10** (`code/check_elw.py`; clique numbers by bitmask enumeration).
    There are 12 005 167 graphs at n = 10. **No violation.** The maximum of LHS − RHS is ≤ 4·10⁻¹⁴, so there are many equality cases. Examples: disjoint unions of at most ω copies of K_ω, and complete balanced ω-partite graphs.
 2. **Vertex-weighted blowups.** Replace each vertex u of H by an independent set of size proportional to d_u, and each edge by a complete bipartite graph. The result is a *simple* graph with the same ω and the same inertia (Sylvester). Its spectrum is governed by D^{1/2}A_H D^{1/2}. So ELW for all blowups of H is equivalent to
