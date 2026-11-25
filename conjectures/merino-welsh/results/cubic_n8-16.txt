@@ -1,0 +1,5 @@
+Gdo`Yg n=8 tau=336 acyc=1572 strong=384 max/tau=4.679 tau^1/n=2.0692 acyc^1/n=2.5093 strong^1/n=2.1040
+IGcVAIgDO n=10 tau=1080 acyc=8784 strong=1152 max/tau=8.133 tau^1/n=2.0107 acyc^1/n=2.4795 strong^1/n=2.0237
+KPDBCqGOGG_p n=12 tau=5250 acyc=79416 strong=4608 max/tau=15.13 tau^1/n=2.0418 acyc^1/n=2.5605 strong^1/n=2.0197
+M_OocACGGSGW?UM?? n=14 tau=42699 acyc=950544 strong=34224 max/tau=22.26 tau^1/n=2.1416 acyc^1/n=2.6730 strong^1/n=2.1080
+O@`OQ?G?OdSO@?_KK?OAc n=16 tau=144254 acyc=5.50385e+06 strong=115872 max/tau=38.15 tau^1/n=2.1011 acyc^1/n=2.6381 strong^1/n=2.0725
