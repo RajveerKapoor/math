@@ -1,0 +1,14 @@
+corona n=4: graphs 6 fails 3 min slack -0.6667 at CU (gc=2)
+corona n=5: graphs 21 fails 2 min slack -0.3333 at DQo (gc=3)
+corona n=6: graphs 112 fails 0 min slack 0.0000 at ECZ? (gc=4)
+corona n=7: graphs 853 fails 0 min slack 0.3333 at FCQb? (gc=5)
+corona n=8: graphs 11117 fails 0 min slack 0.6667 at G?qa`_ (gc=6)
+corona n=9: graphs 261080 fails 0 min slack 1.0000 at H?bB@_W (gc=7)
+D* n=5: configs 39 fails 3 min slack -0.3333 at DQo S=1f
+D* n=6: configs 322 fails 1 min slack -0.1667 at EEiW S=27
+D* n=7: configs 3829 fails 0 min slack 0.3333 at FCQb? S=7f
+D* n=8: configs 83545 fails 0 min slack 0.3333 at GCQuec S=14
+D* n=9 (3 parts):
+configs 931519 fails 0 min slack 0.9333 at HCQudfU S=1c
+configs 1184538 fails 0 min slack 1.0000 at H?bB@_W S=1ff
+configs 1291130 fails 0 min slack 0.5000 at H?`aeJB S=1c

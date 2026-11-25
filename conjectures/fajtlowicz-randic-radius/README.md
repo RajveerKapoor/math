@@ -87,6 +87,17 @@ Here deg_C(v) − 2 counts extra leaves of a star, and the edge sum is the degre
 *Evidence* (`code/pack.c`, `results/theoremE_evidence.txt`): it holds for **all** 2-edge-connected cores with 5–9 vertices under (LM) + (A33). That is 2 637 766 configurations at |C| = 9, and every bag is among them. The minimum slack is 1/3 for |C| = 6, …, 9, so it does not grow, and infinite tight-ish families may exist. Over bags alone the minimum slack is 0, 2/3, 1/2, 2/3 and 5/6 for |C| = 5, …, 9.
 **Chain of implications:** Theorem E ⇒ Theorem D ⇒ CPS bag conjecture ⇒ (★) R′ ≥ r − 1/2 ⇒ Fajtlowicz's conjecture R ≥ r − 1. Each arrow is proved, the third by CPS Sections 3–5. Only Theorem E (or D) remains open.
 
+### The cleanest formulation found: D* (conjectured; a statement about *all* connected graphs)
+> **D\* (conjectured).** Let C be any connected graph with n ≥ 7 vertices, and S ⊆ V(C). Let H be C with one pendant leaf added at each vertex of S. Suppose (LM) every core vertex outside S has a core neighbour of strictly smaller H-degree. Then **γ_c(C) ≤ 2R′(H) − 4**.
+
+* D\* needs neither 2-edge-connectivity nor (A33) nor the bag edge conditions. Every bag satisfies its hypotheses, so **D\* ⇒ Theorem D ⇒ bag conjecture ⇒ (★) ⇒ Fajtlowicz**.
+* *Verified for every connected graph with 7, 8 or 9 vertices and every admissible S.* That is 3 829, 83 545 and 3 407 187 configurations, with minimum slack 1/3, 1/3 and 1/2 (`code/dstar.c`, `results/dstar_evidence.txt`). For n = 6 there is a single exception, EEiW (slack −1/6); for n = 5 there are three.
+* *Corona special case* (S = V, so H = C∘K₁): γ_c(C) ≤ 2R′(C∘K₁) − 4 holds for every connected graph with 6–9 vertices. The minimum slack is 0, 1/3, 2/3 and 1, attained by paths, for which R′(P_n∘K₁) = 2n/3 and γ_c = n − 2 (`code/corona.c`).
+* *Proved reduction steps.* For a minimal counterexample to D\*:
+  * (i) Every w ∈ S has no strictly lower core neighbour. Otherwise delete w's leaf: R′ does not increase (DLS), γ_c is unchanged, and (LM) is preserved.
+  * (ii) In the corona setting, deleting a core vertex v that is locally minimal in C lowers R′ by at least 1/(deg v + 1), and γ_c(C) ≤ γ_c(C − v) + 1 for non-cut v. So deleting a degree-1 core vertex (with its leaf) is always a valid induction step.
+* *A deletion-closed variant (Theorem G, conjectured).* For **all** connected C with n ≥ 7 and **all** S, with no (LM) hypothesis: γ_c(C) ≤ 2R′(H) − 4 + (3/2)·λ(H). Here λ is the number of leafless core vertices with no strictly lower neighbour. This holds for all connected graphs with 7 and 8 vertices, minimum slack 1/3 (`code/dcorr.c`); the coefficient 3/2 is the smallest of those tried that works. It is the natural statement for an inductive proof, since its class is closed under vertex deletion.
+
 ### A pointed version: "Theorem F" (conjectured; bag-specific)
 > **Theorem F (conjectured).** In every bag H, for *every* vertex z of maximum degree, R′(H) ≥ ecc_C(z) + 1.
 
