@@ -98,6 +98,20 @@ Here deg_C(v) − 2 counts extra leaves of a star, and the edge sum is the degre
   * (ii) In the corona setting, deleting a core vertex v that is locally minimal in C lowers R′ by at least 1/(deg v + 1), and γ_c(C) ≤ γ_c(C − v) + 1 for non-cut v. So deleting a degree-1 core vertex (with its leaf) is always a valid induction step.
 * *A deletion-closed variant (Theorem G, conjectured).* For **all** connected C with n ≥ 7 and **all** S, with no (LM) hypothesis: γ_c(C) ≤ 2R′(H) − 4 + (3/2)·λ(H). Here λ is the number of leafless core vertices with no strictly lower neighbour. This holds for all connected graphs with 7 and 8 vertices, minimum slack 1/3 (`code/dcorr.c`); the coefficient 3/2 is the smallest of those tried that works. It is the natural statement for an inductive proof, since its class is closed under vertex deletion.
 
+#### Notes on an inductive proof of the corona case (attempt; incomplete)
+Induct on (n, |E|) with these moves, each of which preserves the inequality γ_c(G) ≤ 2R′(G∘K₁) − 4:
+* (M1) delete a degree-1 vertex of G with its leaf; R′ drops by ≥ 1/2 and γ_c rises by ≤ 1;
+* (M2) delete an edge whose removal does not raise R′; γ_c cannot rise;
+* (M3) delete a non-cut vertex whose removal lowers R′ by ≥ 1/2;
+* (M4) delete a non-cut vertex v with ΔR′ ≥ 0 that has a "dominated partner" w, i.e. N(w) ∖ {v} ⊆ N(v). Every connected dominating set of G − v of size ≥ 2 then dominates v, so γ_c does not rise.
+
+The base case is n = 6, verified. On every connected graph with ≤ 9 vertices, some move applies (`code/corind2.c`). **But the move lemma fails in general.** In the corona of the subdivided K₅:
+* each vertex deletion lowers R′ by only 1/3;
+* subdivision vertices have no dominated partners;
+* every edge deletion raises R′.
+
+The inequality itself holds there with large slack (γ_c ≤ 9 against 2R′ − 4 = 12.67). So a proof needs multi-vertex moves or a global argument.
+
 ### A pointed version: "Theorem F" (conjectured; bag-specific)
 > **Theorem F (conjectured).** In every bag H, for *every* vertex z of maximum degree, R′(H) ≥ ecc_C(z) + 1.
 
