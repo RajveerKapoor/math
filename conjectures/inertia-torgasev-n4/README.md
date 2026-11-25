@@ -7,7 +7,11 @@
   >
   > The reduced extremal graphs are exactly **W₅, a second 15-vertex graph Γ, and W₅ + K₁, Γ + K₁**.
 * This is a computer-assisted proof. Its correctness depends on the code in `code/` (checked against brute force, with exact integer inertia). **Priority is uncertain**: we found no statement of n⁺(4) = 11 in the literature as of 2026-11-25. Chen–Li (May 2026) call n⁻ = 4 "the first unsettled case".
-* By the user's rules this is a *numeric case* (k = 4) of Torgašev's problem, so it is **partial progress, not a resolution** of a named conjecture.
+* **NEW as far as we know: Mohammadian's conjecture holds for k = 4.** The conjecture says a reduced graph with exactly k negative eigenvalues has at most 2^{k+1} − 2 vertices.
+  > **Theorem.** n(4) = 30. Every reduced graph (no isolated vertices, no two vertices with equal neighbourhoods) with exactly 4 negative eigenvalues has at most **30** vertices.
+  >
+  > There are exactly **4** such graphs on 30 vertices. Each has inertia (4, 22, 4).
+* By the user's rules both are *numeric cases* (k = 4) of open problems, so they are **partial progress, not resolutions** of named conjectures.
 
 ## Background
 For a graph G with adjacency matrix A, let In(G) = (n⁺, n⁰, n⁻) count the positive, zero and negative eigenvalues. A graph is *reduced* if no two vertices have the same open neighbourhood. Removing one of two such "twins" deletes a zero eigenvalue and changes nothing else.
@@ -73,6 +77,24 @@ S(16) is empty, so S(M) is empty for all M ≥ 16. By (L4), a graph with n⁻ = 
 
 ### 5. n⁻ = 5 (attempted, not finished)
 The same method applies to k = 5, but the nonsingular class (5, 0, 5) alone has 4.3 million reduced graphs at order 10, which is too large for this session. We know only P(5) ≥ 16 (W₆). **Determining n⁺(5) remains open.**
+
+### 6. Mohammadian's conjecture for k = 4: n(4) = 30 (`code/ack2.c`, `code/ack3.c`)
+*Background.* Torgašev showed n(k) is finite, with n(1), n(2), n(3) = 2, 6, 14. Mohammadian conjectured n(k) ≤ 2^{k+1} − 2, and the Kotlov–Lovász construction shows this would be tight. It is stated as Conjecture 2.3 in Akbari et al. and was open for k ≥ 4 as of 2026-11-25.
+
+*Basis lemma (standard).* Let G have rank ρ.
+* G has a nonsingular induced subgraph H on ρ vertices (a *basis*), and A(G) = Cᵀ A(H)⁻¹ C with C = A(G)[V(H), ·].
+* By Sylvester's law, n⁺(G) = n⁺(H) and n⁻(G) = n⁻(H).
+* Each further vertex x is determined by its neighbourhood vector b_x ∈ {0,1}^{V(H)}. It must satisfy b_xᵀ adj(H) b_x = 0, because there are no loops.
+* Two such vertices are adjacent iff b_xᵀ adj(H) b_y = det H, and non-adjacent iff the value is 0. No other value is allowed.
+* Distinct nonzero vectors give exactly the reduced graphs without isolated vertices.
+
+Hence the reduced graphs with basis H are exactly the cliques of an explicit *compatibility graph* on the admissible vectors. Every test is exact integer arithmetic: the adjugate comes from a floating inverse, rounded, and then verified by H·adj = det·I.
+
+*Computation.*
+* By Section 2, the nonsingular graphs with n⁻ = 4 are exactly those of order 5–15: 1, 17, 295, 3 648, 10 384, 14 422, 10 810, 4 473, 993, 110, 2 graphs, **45 155** in all (`results/nonsingular_bases_nminus4_all45155.g6`).
+* For each one, an exact branch-and-bound maximum-clique search (greedy-colouring bound) gives the largest reduced graph with that basis.
+* *Validation:* the same code reproduces Torgašev's n(1), n(2), n(3) = 2, 6, 14 from all nonsingular bases with n⁻ = 1, 2, 3. It also reproduces the Akbari–Cameron–Khosrovshahi maxima m(r) = 2, 3, 6, 8, 14, 18, 30, 38 for ranks r = 2, …, 9.
+* *Result:* the maximum over all 45 155 bases is **30** (`results/mohammadian_k4_summary.txt`). It is attained by 3 260 bases, which give **4 pairwise non-isomorphic graphs** on 30 vertices, with 155, 187, 211 and 225 edges (`results/mohammadian_k4_extremal_order30.g6`). Each has exact rank 8 and inertia (4, 22, 4).
 
 ## Process note (honesty)
 We searched for a counterexample before checking for later refutations of the conjecture. The check made afterwards found Chen–Li. Our counterexample is therefore *not* new, and we do not claim it. We claim only the exact value n⁺(4) = 11, the classification, and the graph Γ, all with uncertain priority.
