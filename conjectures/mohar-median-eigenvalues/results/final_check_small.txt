@@ -1,0 +1,1 @@
+d=16: PROVED - max certified P(X<-sqrt(d-1)) = 0.49998532 over 5 intervals
