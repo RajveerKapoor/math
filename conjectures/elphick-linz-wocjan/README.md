@@ -20,7 +20,7 @@ When l ≤ 2 this is the Bollobás–Nikiforov inequality. That was claimed in f
 2. **Vertex-weighted blowups.** Replace each vertex u of H by an independent set of size proportional to d_u, and each edge by a complete bipartite graph. The result is a *simple* graph with the same ω and the same inertia (Sylvester). Its spectrum is governed by D^{1/2}A_H D^{1/2}. So ELW for all blowups of H is equivalent to
    max_{d>0} Σ_{i≤l} λᵢ(D^{1/2}A_H D^{1/2})² / (dᵀA_H d) ≤ 1 − 1/ω.
    We maximised this numerically (L-BFGS, several random starts; `code/blowup_search.py`):
-   * ω = 3: all graphs with n ≤ 8; with n⁺ ≥ 3 only, also n = 9 (run in progress, see `results/`).
+   * ω = 3: all graphs with n ≤ 8. (An n = 9 run restricted to n⁺ ≥ 3 was started but lost in a worker restart before reporting, so n = 9 is NOT covered.)
    * ω = 4: all graphs with n ≤ 8.
    The maximum is always **exactly** 1 − 1/ω, and is never exceeded. For n⁺ ≥ 3 it is attained only by degenerate weights that collapse onto a K_ω.
 3. Simple reason the weighted counterexample does not transfer: in a simple graph every edge contributes 1 to ‖A‖²_F. Emulating weight w by w-regular bipartite blocks of size N ≥ w keeps λ(B) in the spectrum, but inflates ‖·‖²_F by the factor N·Σw/Σw² ≥ 1.
