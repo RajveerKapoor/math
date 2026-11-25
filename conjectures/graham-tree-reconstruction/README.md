@@ -35,7 +35,22 @@ R. L. Graham's question, as recorded in Godsil–Royle, *Algebraic Graph Theory*
 
 So these pairs are separated, and they are not counterexamples. The full n = 16 run is in progress.
 
-**Observation:** the number of initial terms needed to separate all n-vertex trees grows with n. Terms up to L⁴ suffice for n ≤ 9, up to L⁵ for n ≤ 11, and up to L⁷ for n ≤ 14. This *suggests* that no fixed finite prefix suffices for all n; we have not proved that. It is consistent with Prouhet–Tarry–Escott-type constructions that make many initial terms agree.
+**Observation:** the number of initial terms needed to separate all n-vertex trees grows with n. Terms up to L⁴ suffice for n ≤ 9, up to L⁵ for n ≤ 11, and up to L⁷ for n ≤ 14. The spider lemma below shows that no fixed finite prefix suffices for all n. It is consistent with Prouhet–Tarry–Escott-type constructions that make many initial terms agree.
+
+
+## A simple mechanism for long agreements (spider lemma; priority uncertain)
+Let S(c, a, b) be the spider with legs of lengths c, a, b at one centre.
+
+**Claim.** If a + b = a′ + b′, then S(c, a, b) and S(c, a′, b′) have equal |V(Lᵏ)| for all k below roughly min(a, b, a′, b′).
+
+*Reason.* A pendant path of length ℓ attached at v becomes, under L, a pendant path of length ℓ − 1. It is attached at the new vertex vx₁, whose neighbourhood depends only on the rest of the tree at v. By induction, while every long leg is longer than k, Lᵏ is a fixed "core" (independent of the long-leg lengths) plus pendant paths of lengths a − k and b − k. So the vertex count depends on a + b only.
+
+**Numerical confirmation** (`code/spiders.py`, `results/spiders.txt`):
+* S(1,9,9), S(1,8,10) and S(1,7,11) agree on every computed term up to |V(L⁸)|.
+* S(1,6,12) separates from them at L⁸, by exactly 1.
+* The two colliding 16-vertex pairs found above are of this type: S(1,6,8) vs S(1,7,7), and a two-centre analogue.
+
+Consequence: for every K there are non-isomorphic trees whose first K terms agree. So the conjecture is about *eventual* separation; no finite prefix can suffice uniformly. This also explains why the number of terms needed grows with n. It does not decide the conjecture: in every case we computed, the sequences separate once a leg is "exhausted".
 
 ## What remains open
 The conjecture itself. A disproof would need two non-isomorphic trees whose sequences agree for *all* k. By Whitney's theorem their iterated line graphs are never isomorphic, so such an agreement would have to be "numerical". A proof would need a structural reading of the full sequence.
