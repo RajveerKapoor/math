@@ -1,0 +1,23 @@
+8 G?zTb_ a 5 forced vertices [] degrees {0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3}
+n 8 low-a quadrangulations 1
+14 M???EB_w?wBOt_r_? a 9 forced vertices [] degrees {0: 5, 1: 5, 2: 2, 3: 3, 4: 3, 5: 3, 6: 3, 7: 2, 8: 3, 9: 3, 10: 3, 11: 3, 12: 5, 13: 5}
+14 M???E?wM@kWop_L_? a 9 forced vertices [] degrees {0: 3, 1: 3, 2: 4, 3: 4, 4: 2, 5: 4, 6: 4, 7: 2, 8: 3, 9: 3, 10: 4, 11: 4, 12: 4, 13: 4}
+14 M???E?wL@WWOu_v?? a 9 forced vertices [] degrees {0: 4, 1: 4, 2: 3, 3: 4, 4: 4, 5: 3, 6: 2, 7: 2, 8: 3, 9: 3, 10: 3, 11: 3, 12: 5, 13: 5}
+14 M???E?wL@WWOf_u_? a 9 forced vertices [] degrees {0: 4, 1: 3, 2: 3, 3: 4, 4: 4, 5: 3, 6: 3, 7: 2, 8: 3, 9: 3, 10: 3, 11: 3, 12: 5, 13: 5}
+14 M???E?wLECT_q_v?? a 9 forced vertices [] degrees {0: 5, 1: 4, 2: 3, 3: 3, 4: 4, 5: 3, 6: 2, 7: 2, 8: 3, 9: 3, 10: 3, 11: 4, 12: 4, 13: 5}
+14 M???E?wLECT_q_f_? a 9 forced vertices [] degrees {0: 5, 1: 3, 2: 3, 3: 3, 4: 4, 5: 3, 6: 3, 7: 2, 8: 3, 9: 3, 10: 3, 11: 4, 12: 4, 13: 5}
+14 M???E?wLECDoq_f_? a 9 forced vertices [] degrees {0: 4, 1: 3, 2: 3, 3: 3, 4: 4, 5: 3, 6: 4, 7: 2, 8: 3, 9: 3, 10: 3, 11: 4, 12: 4, 13: 5}
+14 M???E?wLECDgFOo`_ a 9 forced vertices [] degrees {0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 2, 7: 4, 8: 3, 9: 3, 10: 3, 11: 5, 12: 5, 13: 5}
+14 M???FBOk?[L_U_L_? a 9 forced vertices [] degrees {0: 3, 1: 4, 2: 4, 3: 4, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 4, 12: 4, 13: 4}
+14 M???FBOk?[@oZ?^?? a 9 forced vertices [] degrees {0: 3, 1: 4, 2: 4, 3: 3, 4: 4, 5: 4, 6: 2, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 4, 13: 5}
+14 M???F?[o`oU_Z?p_? a 9 forced vertices [] degrees {0: 4, 1: 4, 2: 4, 3: 3, 4: 3, 5: 4, 6: 2, 7: 3, 8: 3, 9: 3, 10: 3, 11: 4, 12: 4, 13: 4}
+14 M???F?[o`oQoj?[_? a 9 forced vertices [] degrees {0: 4, 1: 3, 2: 4, 3: 4, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 4, 12: 4, 13: 4}
+14 M??CBAWd?wKOWgb@_ a 9 forced vertices [] degrees {0: 4, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 2, 8: 4, 9: 3, 10: 3, 11: 4, 12: 5, 13: 5}
+n 14 low-a quadrangulations 13
+16 O????B_sD_M?B_BOXWEM? a 10 forced vertices [] degrees {0: 5, 1: 5, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 14: 5, 15: 5}
+16 O????B_sD_@oBOAoMoBM? a 10 forced vertices [] degrees {0: 3, 1: 4, 2: 4, 3: 3, 4: 3, 5: 4, 6: 4, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 14: 5, 15: 5}
+16 O????B_sD_@oBOQoMOBM? a 10 forced vertices [] degrees {0: 3, 1: 5, 2: 4, 3: 3, 4: 3, 5: 3, 6: 4, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 4, 14: 4, 15: 5}
+16 O????B_s?[@gk_IoMG?m? a 10 forced vertices [] degrees {0: 3, 1: 3, 2: 4, 3: 4, 4: 3, 5: 3, 6: 4, 7: 4, 8: 3, 9: 3, 10: 3, 11: 3, 12: 4, 13: 4, 14: 4, 15: 4}
+n 16 low-a quadrangulations 4
+
+[exited with code 0]

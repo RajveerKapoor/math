@@ -1,0 +1,17 @@
+core n=5
+r(C)=1 bags 4 minR'=2.7500 (R'-r-1=0.7500) core DF{ S=7
+r(C)=2 bags 1 minR'=3.0000 (R'-r-1=0.0000) core DFw S=1f
+core n=6
+r(C)=1 bags 6 minR'=3.1333 (R'-r-1=1.1333) core E?~w S=2f
+r(C)=2 bags 6 minR'=3.3333 (R'-r-1=0.3333) core E?~o S=f
+core n=7
+r(C)=1 bags 38 minR'=3.5000 (R'-r-1=1.5000) core F?~~w S=f
+r(C)=2 bags 42 minR'=3.6667 (R'-r-1=0.6667) core F?B~o S=7f
+core n=8
+r(C)=1 bags 105 minR'=3.8214 (R'-r-1=1.8214) core G?B~~{ S=1f
+r(C)=2 bags 395 minR'=4.0000 (R'-r-1=1.0000) core G?Bv]{ S=1f
+r(C)=3 bags 4 minR'=4.6667 (R'-r-1=0.6667) core G?Bcro S=7f
+core n=9
+r(C)=1 bags 428 minR'=4.1250 (R'-r-1=2.1250) core H??F~~~ S=3f
+r(C)=2 bags 5002 minR'=4.2976 (R'-r-1=1.2976) core H??F~zz S=7f
+r(C)=3 bags 38 minR'=5.0000 (R'-r-1=1.0000) core H??FCx{ S=17f

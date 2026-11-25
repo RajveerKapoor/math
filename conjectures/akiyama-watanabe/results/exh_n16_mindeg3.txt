@@ -1,0 +1,1 @@
+n 16 bip graphs 781139 planar (quadrangulations) 64 min a/n (0.625, 'O????B_sD_M?B_BOXWEM?', 10)  5/8= 0.625

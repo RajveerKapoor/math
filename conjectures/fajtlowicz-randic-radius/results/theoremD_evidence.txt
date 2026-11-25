@@ -1,0 +1,21 @@
+bags core n=4: bags 1 dagger-fails 1 min slack -0.1667 at C^ S=f
+bags core n=5: bags 5 dagger-fails 0 min slack 0.0000 at DFw S=1f
+bags core n=6: bags 12 dagger-fails 0 min slack 0.6667 at E?~o S=2f
+bags core n=7: bags 80 dagger-fails 0 min slack 1.1000 at F?zTo S=7f
+bags core n=8: bags 504 dagger-fails 0 min slack 1.3333 at G?Bcro S=ff
+bags core n=9: bags 5468 dagger-fails 0 min slack 1.8333 at H?BDbO[ S=1ff
+LM+A33 configs core n=5: configs 15 fails 0 min slack 0.0000 at DFw S=1f
+LM only core n=5: configs 19 fails 1 min slack -0.3333 at DUW S=1f
+A33 only core n=5: configs 100 fails 10 min slack -0.5000 at D^{ S=0
+LM+A33 configs core n=6: configs 153 fails 0 min slack 0.3333 at ETzg S=a
+LM only core n=6: configs 176 fails 0 min slack 0.0000 at EEh_ S=3f
+A33 only core n=6: configs 1286 fails 34 min slack -0.5000 at E]zo S=0
+LM+A33 configs core n=7: configs 2146 fails 0 min slack 0.8333 at FEhtg S=57
+LM only core n=7: configs 2372 fails 0 min slack 0.3333 at FCp`_ S=7f
+A33 only core n=7: configs 24523 fails 38 min slack -0.5000 at FEnbo S=20
+LM+A33 configs core n=8: configs 55853 fails 0 min slack 0.9333 at GEhtlk S=1a
+LM only core n=8: configs 59059 fails 0 min slack 0.6667 at G?qa`_ S=ff
+A33 only core n=8: configs 868319 fails 39 min slack -0.4000 at G?q~bw S=c0
+bags 8370 worst dagger slack (0.6666666666666665, 'E]r?', [2, 3, 4, 5], 6) worst bag slack (0.33333333333333304, 6)
+bags 8849 worst dagger slack (0.6666666666666665, 'E]r?', [2, 3, 4, 5], 6) worst bag slack (0.33333333333333304, 6)
+bags 8819 worst dagger slack (0.6666666666666665, 'E]r?', [2, 3, 4, 5], 6) worst bag slack (0.33333333333333304, 6)

@@ -1,0 +1,4 @@
+graphs 2931724 with D<=2r-2: 942891, no safe move: 0, no E0/V0 move: 1
+graphs 2708143 with D<=2r-2: 923157, no safe move: 0, no E0/V0 move: 0
+graphs 3017224 with D<=2r-2: 1059087, no safe move: 0, no E0/V0 move: 3
+graphs 3059480 with D<=2r-2: 951026, no safe move: 0, no E0/V0 move: 1

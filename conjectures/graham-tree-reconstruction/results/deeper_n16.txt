@@ -1,0 +1,5 @@
+STILL EQUAL up to K1 6 [':O`ESyTlEE\\Zxvv', ':O`ESyTlBE\\ZxuF'] (16, 15, 15, 17, 26, 70, 384, 4221)
+STILL EQUAL up to K1 6 [':O`ESyTb]E\\ZxuF', ':O`ESyTbBE\\ZxBv'] (16, 15, 16, 23, 57, 285, 2872, 57503)
+STILL EQUAL up to K1 6 [':O`ESyPl]E\\ZxBv', ':O`ESyPlBE\\Z`vv'] (16, 15, 16, 24, 65, 351, 3750, 79407)
+STILL EQUAL up to K1 6 [':O`ESyPl]E\\Z`vv', ':O`ESwtlBE\\Oxvv'] (16, 15, 16, 24, 66, 360, 3856, 81782)
+n 16 groups colliding at K0 1323 groups still colliding at K1 4

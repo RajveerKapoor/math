@@ -1,0 +1,4 @@
+10 0 4 graphs 2934588 no-adj-true-twins 2440310 violations 0 equality 0 max(lhs-D/2) (np.float64(-0.19330880943314588), 'IEr]u~^~o')
+10 1 4 graphs 2712694 no-adj-true-twins 2236345 violations 0 equality 1 max(lhs-D/2) (np.float64(-6.217248937900877e-15), 'I]~v~z~~o')
+10 2 4 graphs 3020703 no-adj-true-twins 2530297 violations 0 equality 0 max(lhs-D/2) (np.float64(-0.3546116242599844), 'IEn~v~}~w')
+10 3 4 graphs 3062515 no-adj-true-twins 2602016 violations 0 equality 0 max(lhs-D/2) (np.float64(-0.2978966724883909), 'IEr]~zzvw')

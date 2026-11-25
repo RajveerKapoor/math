@@ -1,0 +1,50 @@
+/* Akbari-Cameron-Khosrovshahi: max order of reduced graphs (no isolated vertices, no twins) of rank r.
+   For each nonsingular graph H on r vertices (graph6 on stdin): adj = det*H^{-1} (exact integers, verified H*adj = det*I).
+   Candidates: nonzero b in {0,1}^r with b^T adj b = 0. Compatibility: b^T adj c in {0, det}. Seed rows are universal.
+   Reduced graphs of rank r containing H as a basis  <->  cliques containing the seeds.  Output max clique size. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#define R 12
+#define W 64   /* up to 4096 candidates */
+typedef unsigned long long u64;
+int r; long long A[R][R], adj[R][R], det;
+void parse(char *s){ int i,j,bit=5; unsigned char *p=(unsigned char*)s; r=p[0]-63; p++;
+  for(i=0;i<r;i++) for(j=0;j<r;j++) A[i][j]=0; int x=p[0]-63;
+  for(j=1;j<r;j++) for(i=0;i<j;i++){ if(bit<0){p++; x=p[0]-63; bit=5;} if(x&(1<<bit)){A[i][j]=A[j][i]=1;} bit--; } }
+long long bareiss_det(){ long long M[R][R]; for(int i=0;i<r;i++) for(int j=0;j<r;j++) M[i][j]=A[i][j]; long long prev=1; int sign=1;
+  for(int k=0;k<r-1;k++){ if(M[k][k]==0){ int p=-1; for(int i=k+1;i<r;i++) if(M[i][k]){p=i;break;} if(p<0) return 0; for(int j=0;j<r;j++){ long long t=M[k][j]; M[k][j]=M[p][j]; M[p][j]=t;} sign=-sign; }
+    for(int i=k+1;i<r;i++) for(int j=k+1;j<r;j++) M[i][j]=(M[i][j]*M[k][k]-M[i][k]*M[k][j])/prev; prev=M[k][k]; }
+  return sign*M[r-1][r-1]; }
+int inv_adj(){ /* double inverse, scale, round, verify */ double a[R][2*R]; for(int i=0;i<r;i++){ for(int j=0;j<r;j++){ a[i][j]=A[i][j]; a[i][r+j]=(i==j);} }
+  for(int c=0;c<r;c++){ int p=c; for(int i=c+1;i<r;i++) if(fabs(a[i][c])>fabs(a[p][c])) p=i; if(fabs(a[p][c])<1e-12) return 0;
+    for(int j=0;j<2*r;j++){ double t=a[c][j]; a[c][j]=a[p][j]; a[p][j]=t; } double d=a[c][c]; for(int j=0;j<2*r;j++) a[c][j]/=d;
+    for(int i=0;i<r;i++) if(i!=c){ double f=a[i][c]; if(f!=0) for(int j=0;j<2*r;j++) a[i][j]-=f*a[c][j]; } }
+  for(int i=0;i<r;i++) for(int j=0;j<r;j++) adj[i][j]=llround(a[i][r+j]*det);
+  for(int i=0;i<r;i++) for(int j=0;j<r;j++){ long long s=0; for(int t=0;t<r;t++) s+=A[i][t]*adj[t][j]; if(s!=(i==j?det:0)) return 0; }
+  return 1; }
+int nc; unsigned cand[4096]; u64 nb[4096][W]; int nw; int best, cur;
+int popc(u64*s){ int c=0; for(int i=0;i<nw;i++) c+=__builtin_popcountll(s[i]); return c; }
+/* simple branch and bound with greedy colouring bound */
+void expand(u64 *P,int size){ int cnt=popc(P); if(cnt==0){ if(size>best) best=size; return; } if(size+cnt<=best) return;
+  /* colouring bound */
+  int order[4096], colr[4096], k=0; u64 U[W]; memcpy(U,P,sizeof(u64)*nw); int color=0;
+  while(popc(U)){ color++; u64 Q[W]; memcpy(Q,U,sizeof(u64)*nw);
+    for(int w=0;w<nw;w++) while(Q[w]){ int b=__builtin_ctzll(Q[w]); int v=w*64+b; Q[w]&=Q[w]-1; U[w]&=~(1ULL<<b); order[k]=v; colr[k]=color; k++; for(int x=0;x<nw;x++) Q[x]&=~nb[v][x]; } }
+  for(int i=k-1;i>=0;i--){ if(size+colr[i]<=best) return; int v=order[i]; u64 NP[W]; for(int x=0;x<nw;x++) NP[x]=P[x]&nb[v][x]; expand(NP,size+1); P[v/64]&=~(1ULL<<(v%64)); } }
+int main(int argc,char**argv){ char line[256]; int gbest=0; long tot=0, ns=0; char bestg[256]="";
+  while(fgets(line,sizeof line,stdin)){ line[strcspn(line,"\n")]=0; if(!line[0]) continue; parse(line); tot++;
+    det=bareiss_det(); if(det==0) continue; ns++; if(!inv_adj()){ fprintf(stderr,"adjugate verification failed %s\n",line); exit(1); }
+    nc=0; unsigned seedmask[R]; for(int s=0;s<r;s++){ unsigned m=0; for(int t=0;t<r;t++) if(A[s][t]) m|=1u<<t; seedmask[s]=m; }
+    /* non-seed candidates */
+    for(unsigned b=1;b<(1u<<r);b++){ int isseed=0; for(int s=0;s<r;s++) if(seedmask[s]==b){isseed=1;break;} if(isseed) continue;
+      long long q=0; for(int i=0;i<r;i++) if(b>>i&1) for(int j=0;j<r;j++) if(b>>j&1) q+=adj[i][j]; if(q==0) cand[nc++]=b; }
+    if(r+nc<=gbest) continue;
+    nw=(nc+63)/64; if(nw==0) nw=1;
+    for(int i=0;i<nc;i++){ memset(nb[i],0,sizeof(u64)*nw); long long y[R]; for(int j=0;j<r;j++){ long long s=0; for(int t=0;t<r;t++) if(cand[i]>>t&1) s+=adj[t][j]; y[j]=s; }
+      for(int j=0;j<nc;j++) if(j!=i){ long long f=0; for(int t=0;t<r;t++) if(cand[j]>>t&1) f+=y[t]; if(f==0||f==det) nb[i][j/64]|=1ULL<<(j%64); } }
+    u64 P[W]; memset(P,0,sizeof P); for(int i=0;i<nc;i++) P[i/64]|=1ULL<<(i%64); best=0; expand(P,0);
+    if(r+best>gbest){ gbest=r+best; strcpy(bestg,line); }
+    if(argc>1 && r+best>=atoi(argv[1])) printf("H=%s order=%d candidates=%d\n",line,r+best,nc); }
+  fprintf(stderr,"rank r: graphs=%ld nonsingular=%ld  max order of reduced graph of rank r = %d (basis %s)\n",tot,ns,gbest,bestg); }

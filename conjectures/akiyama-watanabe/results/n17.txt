@@ -1,0 +1,5 @@
+# n=17 results (Wed Nov 25 03:04:20 UTC 2026)
+g17part_00 graphs 609438 needed exact 0 min a/n among exact-checked (9, None)
+g17part_01 graphs 609438 needed exact 0 min a/n among exact-checked (9, None)
+g17part_02 graphs 609437 needed exact 0 min a/n among exact-checked (9, None)
+/tmp/claude-0/-home-user/67033cb7-0260-56c0-97d5-132a95234714/scratchpad/aw/quad17d3.g6 graphs 155 needed exact 0 min a/n among exact-checked (9, None)

@@ -1,0 +1,7 @@
+n=4 graphs=6 no-universal-line=1 min(lines-n)=2  diam-dist: D1:1
+n=5 graphs=21 no-universal-line=6 min(lines-n)=1  diam-dist: D1:1 D2:5
+n=6 graphs=112 no-universal-line=25 min(lines-n)=3  diam-dist: D1:1 D2:24
+n=7 graphs=853 no-universal-line=260 min(lines-n)=2  diam-dist: D1:1 D2:214 D3:45
+n=8 graphs=11117 no-universal-line=4166 min(lines-n)=4  diam-dist: D1:1 D2:2861 D3:1304
+n=9 graphs=261080 no-universal-line=129555 min(lines-n)=3  diam-dist: D1:1 D2:73361 D3:55836 D4:357
+n=10 graphs=11716571 no-universal-line=7367669 min(lines-n)=5  diam-dist: D1:1 D2:3619580 D3:3722125 D4:25963

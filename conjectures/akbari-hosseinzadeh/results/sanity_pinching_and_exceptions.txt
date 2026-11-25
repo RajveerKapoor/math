@@ -1,0 +1,7 @@
+pinching formula max abs error 4.973799150320701e-14  per-component max(lhs-rhs) 1.332267629550188e-15
+P3 checked n in [12,16) min slack so far 2.1968
+P4 checked n in [12,24) min slack so far 2.1968
+P5 checked n in [12,32) min slack so far 2.1968
+C4 checked n in [12,32) min slack so far 2.1968
+C6 checked n in [12,48) min slack so far 2.1655
+min r*2(x+1) 1.0000166694278392  decreasing True

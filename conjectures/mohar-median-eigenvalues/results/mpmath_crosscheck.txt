@@ -1,0 +1,25 @@
+Independent mpmath (40-digit) interval re-verification of the tightest certificates; compare with the C verifier.
+d=64 s=[63.0000,63.5000]: mpmath deficiency 1.790e-07 (C verifier 1.765e-07) over 33530 intervals
+d=64 s=[63.5000,63.7500]: mpmath deficiency 1.790e-07 (C verifier 1.765e-07) over 33530 intervals
+d=64 s=[63.7500,64.0000]: mpmath deficiency 1.790e-07 (C verifier 1.765e-07) over 33530 intervals
+cert4_d40.json: d=40 s=[39.0000,39.5000]: mpmath deficiency 1.657e-07 (C verifier 1.667e-07) over 39238 intervals
+cert4_d40.json: d=40 s=[39.5000,39.7500]: mpmath deficiency 1.624e-07 (C verifier 1.633e-07) over 38708 intervals
+cert4_d40.json: d=40 s=[39.7500,39.8750]: mpmath deficiency 1.624e-07 (C verifier 1.633e-07) over 37262 intervals
+cert4_d40.json: d=40 s=[39.8750,39.9375]: mpmath deficiency 1.592e-07 (C verifier 1.601e-07) over 39538 intervals
+cert4_d40.json: d=40 s=[39.9375,40.0000]: mpmath deficiency 1.592e-07 (C verifier 1.601e-07) over 44246 intervals
+cert3_d52.json: d=52 s=[51.0000,51.5000]: mpmath deficiency 1.088e-07 (C verifier 1.130e-07) over 50558 intervals
+cert3_d52.json: d=52 s=[51.5000,51.7500]: mpmath deficiency 1.088e-07 (C verifier 1.130e-07) over 50558 intervals
+cert3_d52.json: d=52 s=[51.7500,51.8750]: mpmath deficiency 1.088e-07 (C verifier 1.130e-07) over 35334 intervals
+cert3_d52.json: d=52 s=[51.8750,52.0000]: mpmath deficiency 1.088e-07 (C verifier 1.130e-07) over 35334 intervals
+cert4_d24.json: d=24 s=[23.0000,23.5000]: mpmath deficiency 1.000e-07 (C verifier 1.000e-07) over 31864 intervals
+cert4_d24.json: d=24 s=[23.5000,23.7500]: mpmath deficiency 1.000e-07 (C verifier 1.000e-07) over 36634 intervals
+cert4_d24.json: d=24 s=[23.7500,23.8750]: mpmath deficiency 1.057e-07 (C verifier 1.037e-07) over 48208 intervals
+cert4_d24.json: d=24 s=[23.8750,23.9375]: mpmath deficiency 1.038e-07 (C verifier 1.040e-07) over 65078 intervals
+cert4_d24.json: d=24 s=[23.9375,23.9688]: mpmath deficiency 1.025e-07 (C verifier 1.006e-07) over 33540 intervals
+cert4_d24.json: d=24 s=[23.9688,24.0000]: mpmath deficiency 1.000e-07 (C verifier 1.000e-07) over 40410 intervals
+cert4_d22.json: d=22 s=[21.0000,21.5000]: mpmath deficiency 1.000e-07 (C verifier 1.000e-07) over 39878 intervals
+cert4_d22.json: d=22 s=[21.5000,21.7500]: mpmath deficiency 1.000e-07 (C verifier 1.000e-07) over 51988 intervals
+cert4_d22.json: d=22 s=[21.7500,21.8750]: mpmath deficiency 1.000e-07 (C verifier 1.000e-07) over 45020 intervals
+cert4_d22.json: d=22 s=[21.8750,21.9375]: mpmath deficiency 1.000e-07 (C verifier 1.000e-07) over 38876 intervals
+cert4_d22.json: d=22 s=[21.9375,21.9688]: mpmath deficiency 1.000e-07 (C verifier 1.000e-07) over 56914 intervals
+cert4_d22.json: d=22 s=[21.9688,22.0000]: mpmath deficiency 1.000e-07 (C verifier 1.000e-07) over 44694 intervals

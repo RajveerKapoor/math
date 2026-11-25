@@ -1,0 +1,2 @@
+3-edge-colourable 6669 non-3-edge-colourable tested 2638 counterexamples 0 undecided 0
+largest snark tested (vertices): 194

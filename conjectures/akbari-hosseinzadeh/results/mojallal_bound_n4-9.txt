@@ -1,0 +1,6 @@
+4 0 1 graphs 11 violations of E>=rank+dbar-1: 2 min slack (np.float64(-0.037611391815968176), 'CV')
+5 0 1 graphs 34 violations of E>=rank+dbar-1: 0 min slack (np.float64(-8.881784197001252e-16), 'D~{')
+6 0 1 graphs 156 violations of E>=rank+dbar-1: 0 min slack (np.float64(-3.552713678800501e-15), 'E~~w')
+7 0 1 graphs 1044 violations of E>=rank+dbar-1: 0 min slack (np.float64(0.0), 'F~~~w')
+8 0 1 graphs 12346 violations of E>=rank+dbar-1: 0 min slack (np.float64(0.0), 'G?`@?_')
+9 0 1 graphs 274668 violations of E>=rank+dbar-1: 0 min slack (np.float64(0.0), 'H~~~~~~')

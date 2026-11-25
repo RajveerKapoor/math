@@ -1,0 +1,7 @@
+3 0 1 graphs 2 no-adj-true-twins 1 violations 0 equality 1 max(lhs-D/2) (np.float64(2.220446049250313e-16), 'BW')
+4 0 1 graphs 7 no-adj-true-twins 3 violations 0 equality 2 max(lhs-D/2) (np.float64(2.220446049250313e-16), 'CU')
+5 0 1 graphs 23 no-adj-true-twins 11 violations 0 equality 2 max(lhs-D/2) (np.float64(4.440892098500626e-16), 'DQo')
+6 0 1 graphs 122 no-adj-true-twins 62 violations 0 equality 2 max(lhs-D/2) (np.float64(-4.440892098500626e-16), 'E]~o')
+7 0 1 graphs 888 no-adj-true-twins 510 violations 0 equality 1 max(lhs-D/2) (np.float64(8.881784197001252e-16), 'F]~vw')
+8 0 1 graphs 11302 no-adj-true-twins 7459 violations 0 equality 1 max(lhs-D/2) (np.float64(2.6645352591003757e-15), 'G]~v~w')
+9 0 1 graphs 262322 no-adj-true-twins 197867 violations 0 equality 1 max(lhs-D/2) (np.float64(-3.9968028886505635e-15), 'H]~v~z~')

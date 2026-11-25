@@ -1,0 +1,4 @@
+10 0 4 graphs 2931724 nonsingular 1924347 twinfree 2417480 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(2.253514474196386), 'IUzvvz}~w') min_tf (np.float64(2.0028223405258387), 'IUzvvx}~w')
+10 1 4 graphs 2708143 nonsingular 1767919 twinfree 2223310 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(1.9977565992896267), 'I]y~~z}~w') min_tf (np.float64(1.9454225624002248), 'IUz~vz~~w')
+10 2 4 graphs 3017224 nonsingular 2119587 twinfree 2633112 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(2.0783971905486496), 'IV~~~~~~w') min_tf (np.float64(1.6635511000906682), 'IUxv~z}~w')
+10 3 4 graphs 3059480 nonsingular 2048342 twinfree 2534307 viol_nonsing 0 viol_twinfree 0 min_nons (np.float64(2.1230074656784126), 'IUzv~z}~w') min_tf (np.float64(2.1230074656784126), 'IUzv~z}~w')

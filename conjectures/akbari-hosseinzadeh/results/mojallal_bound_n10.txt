@@ -1,0 +1,4 @@
+10 1 4 graphs 2790736 violations of E>=rank+dbar-1: 0 min slack (np.float64(0.1999999999999993), 'I??CA?_C?')
+10 3 4 graphs 3118280 violations of E>=rank+dbar-1: 0 min slack (np.float64(0.0), 'I?AA@?OA?')
+10 0 4 graphs 3003652 violations of E>=rank+dbar-1: 0 min slack (np.float64(0.0), 'I~~~~~~~w')
+10 2 4 graphs 3092500 violations of E>=rank+dbar-1: 0 min slack (np.float64(0.47839719054864815), 'IV~~~~~~w')

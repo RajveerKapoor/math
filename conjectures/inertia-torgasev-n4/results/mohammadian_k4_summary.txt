@@ -1,0 +1,1 @@
+rank r: graphs=45155 nonsingular=45155  max order of reduced graph of rank r = 30 (basis G?`@?_)
