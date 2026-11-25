@@ -1,0 +1,8 @@
+rank 2: graphs=2 nonsingular=1  max order of reduced graph of rank r = 2 (basis A_)
+rank 3: graphs=4 nonsingular=1  max order of reduced graph of rank r = 3 (basis Bw)
+rank 4: graphs=11 nonsingular=4  max order of reduced graph of rank r = 6 (basis CQ)
+rank 5: graphs=34 nonsingular=9  max order of reduced graph of rank r = 8 (basis DQg)
+rank 6: graphs=156 nonsingular=57  max order of reduced graph of rank r = 14 (basis ECO_)
+rank 7: graphs=1044 nonsingular=354  max order of reduced graph of rank r = 18 (basis FCOc_)
+rank 8: graphs=12346 nonsingular=5795  max order of reduced graph of rank r = 30 (basis G?`@?_)
+rank 9: graphs=274668 nonsingular=141494  max order of reduced graph of rank r = 38 (basis H?`@?aG)
