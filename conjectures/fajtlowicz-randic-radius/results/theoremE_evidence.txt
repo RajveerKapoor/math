@@ -1,0 +1,13 @@
+LM+A33 core n=5: configs 15 fails 0 min slack 0.0000 at DFw S=1f
+bags core n=5: configs 5 fails 0 min slack 0.0000 at DFw S=1f
+LM+A33 core n=6: configs 153 fails 0 min slack 0.3333 at EUZ_ S=3f
+bags core n=6: configs 12 fails 0 min slack 0.6667 at E?~o S=2f
+LM+A33 core n=7: configs 2146 fails 0 min slack 0.3333 at FEzeW S=4c
+bags core n=7: configs 80 fails 0 min slack 0.5000 at FEhf? S=7f
+LM+A33 core n=8: configs 55853 fails 0 min slack 0.3333 at GEhbro S=e1
+bags core n=8: configs 504 fails 0 min slack 0.6667 at G?q`qg S=ff
+bags core n=9: configs 5468 fails 0 min slack 0.8333 at H?Bcr_N S=11f
+LM+A33 core n=9 (3 parts):
+configs 712369 fails 0 min slack 0.3333 at H?ovfbo S=1f0
+configs 968732 fails 0 min slack 0.4333 at HCpbaw] S=187
+configs 956665 fails 0 min slack 0.4333 at HCXeeYM S=18e
