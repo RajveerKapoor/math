@@ -87,6 +87,11 @@ Here deg_C(v) − 2 counts extra leaves of a star, and the edge sum is the degre
 *Evidence* (`code/pack.c`, `results/theoremE_evidence.txt`): it holds for **all** 2-edge-connected cores with 5–9 vertices under (LM) + (A33). That is 2 637 766 configurations at |C| = 9, and every bag is among them. The minimum slack is 1/3 for |C| = 6, …, 9, so it does not grow, and infinite tight-ish families may exist. Over bags alone the minimum slack is 0, 2/3, 1/2, 2/3 and 5/6 for |C| = 5, …, 9.
 **Chain of implications:** Theorem E ⇒ Theorem D ⇒ CPS bag conjecture ⇒ (★) R′ ≥ r − 1/2 ⇒ Fajtlowicz's conjecture R ≥ r − 1. Each arrow is proved, the third by CPS Sections 3–5. Only Theorem E (or D) remains open.
 
+### A pointed version: "Theorem F" (conjectured; bag-specific)
+> **Theorem F (conjectured).** In every bag H, for *every* vertex z of maximum degree, R′(H) ≥ ecc_C(z) + 1.
+
+Since r(C) ≤ ecc_C(z), this also implies the bag conjecture. It holds for all bags with cores of ≤ 9 vertices. The minimum slack is 0, 1/3, 1/12, 3/10 and 7/12 for |C| = 5, …, 9, tight only at K_{2,3} (`code/eccz2.c`, `results/theoremF_evidence.txt`). Unlike Theorems D and E, it **fails** under (LM) + (A33) alone, with slack −1/4 at |C| = 8. So the bag edge conditions are essential for it. Layer-by-layer versions also fail: prefix or suffix sums of BFS-layer weights from z can fall below the layer count.
+
 ### Natural strengthenings that are FALSE (checked by computer)
 * R′(G) ≥ (γ_c(G) + 1)/2, where γ_c is the connected domination number. This would imply (★) because r ≤ ⌊γ_c/2⌋ + 1. Counterexample: `G?`FEc` (n = 8, edges 04 06 07 15 16 17 26 37 67), with γ_c = 4 and R′ = 29/12 < 5/2.
 * For bags, R′(H) ≥ d(C) + 1. Counterexample: core `DF{` with three leaves, R′ − d(C) − 1 = −1/4.
