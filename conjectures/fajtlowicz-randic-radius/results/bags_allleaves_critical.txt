@@ -1,0 +1,9 @@
+core n=4: bags 1 all-leaves-critical 0 min R'-(r(H)-1/2)=1000000000.0000 (core  S=0 rH=0) min R'-r(C)-1/2=1000000000.0000
+core n=5: bags 5 all-leaves-critical 0 min R'-(r(H)-1/2)=1000000000.0000 (core  S=0 rH=0) min R'-r(C)-1/2=1000000000.0000
+core n=6: bags 12 all-leaves-critical 0 min R'-(r(H)-1/2)=1000000000.0000 (core  S=0 rH=0) min R'-r(C)-1/2=1000000000.0000
+core n=7: bags 80 all-leaves-critical 0 min R'-(r(H)-1/2)=1000000000.0000 (core  S=0 rH=0) min R'-r(C)-1/2=1000000000.0000
+core n=8: bags 504 all-leaves-critical 0 min R'-(r(H)-1/2)=1000000000.0000 (core  S=0 rH=0) min R'-r(C)-1/2=1000000000.0000
+core n=9: bags 5468 all-leaves-critical 0 min R'-(r(H)-1/2)=1000000000.0000 (core  S=0 rH=0) min R'-r(C)-1/2=1000000000.0000
+bags tested 1652 allcrit 0
+bags tested 1623 allcrit 0
+bags tested 1668 allcrit 0

@@ -52,6 +52,14 @@ Take G₀ minimizing |V| + |E|. Call an operation *safe* if it yields a smaller 
 5. *d(G₀) ≤ 2r(G₀) − 2* (DLS).
 6. *Single-bag case.* Suppose G₀ is one bridgeless core B plus leaves. If r(G₀) = r(B), then a radius-critical leaf would force a centre with eccentricity < r(B) in B, which is impossible. So r(G₀) = r(B) + 1, and every leaf base w has a centre c of B with d(c, w) = r(B), where w is the only leaf base at that distance from c. Here (★) needs only **R′(G₀) ≥ r(B) + 1/2**, weaker than the CPS bag inequality. In this situation, K_{2,3} with five leaves is not a minimal counterexample, because its leaves at the degree-2 core vertices are not radius-critical.
 
+### A reduction for graphs with one bridgeless component (conditional)
+Suppose G₀ is a minimal counterexample consisting of a single bridgeless component plus leaves. Then G₀ is a bag in which *every* leaf is radius-critical (facts 2 and 6). This would be ruled out by:
+
+> **Lemma C (conjectured).** In every bag H, some leaf ℓ satisfies r(H − ℓ) = r(H).
+
+*Evidence.* Lemma C holds for all 6 070 bags whose core has ≤ 9 vertices: none has all leaves radius-critical (`code/bagcrit.c`). It also holds for about 5 000 random bags with cores of 6–14 vertices (`code/randbag.py`); see `results/bags_allleaves_critical.txt`. In the case r(H) = r(C) it is proved (fact 6). No simple local rule identifies the non-critical leaf: the leaf at a vertex of minimum degree, of maximum degree, or of degree 3 can each be critical (`code/bagrule.py`). Per-layer weight bounds are also false: BFS layers from a centre can carry R′-weight as small as 0.2 (`code/layers.c`).
+**If Lemma C holds, then (★), and hence Fajtlowicz's conjecture, holds for every graph whose bridgeless part is a single component.** The general case also needs an argument for trees of several bags.
+
 ### Natural strengthenings that are FALSE (checked by computer)
 * R′(G) ≥ (γ_c(G) + 1)/2, where γ_c is the connected domination number. This would imply (★) because r ≤ ⌊γ_c/2⌋ + 1. Counterexample: `G?`FEc` (n = 8, edges 04 06 07 15 16 17 26 37 67), with γ_c = 4 and R′ = 29/12 < 5/2.
 * For bags, R′(H) ≥ d(C) + 1. Counterexample: core `DF{` with three leaves, R′ − d(C) − 1 = −1/4.
