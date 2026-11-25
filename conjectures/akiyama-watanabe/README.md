@@ -33,8 +33,11 @@ Write a(G) for the maximum induced forest size. Deleting edges never decreases a
    Results:
    * **n = 15:** 70 837 quadrangulations, all with a ≥ 10 = ⌈5n/8⌉.
    * **n = 16:** 355 359 quadrangulations, all with a ≥ 10 = 5n/8.
+   * **n = 17:** 1 828 468 quadrangulations (1 828 313 with a degree-2 vertex, obtained by growth from n = 16, plus 155 of minimum degree ≥ 3, obtained by filtering all 9 999 197 connected bipartite graphs with min degree ≥ 3 and 30 edges from `nauty-geng -c -b -d3 17 30:30` for planarity). All have a ≥ 11 = ⌈5n/8⌉.
    * **No counterexample.** Lower bounds were certified by randomized greedy induced forests (`code/check_aw.py`); the exact solver was never needed.
-2b. **n = 16, minimum degree ≥ 3** (3-connected-type quadrangulations): 64 graphs, min a/n = 10/16 = 5/8 (tight, no counterexample). The full n = 16 class with degree-2 vertices was not enumerated: there are 2.8·10⁸ bipartite candidates, too many for our planarity filter.
+   * Counts are of *graphs* (not maps), so they can be smaller than counts of quadrangulations as embedded maps for non-3-connected cases.
+2b. **n = 16, minimum degree ≥ 3:** 64 graphs, min a/n = 10/16 = 5/8 (tight, no counterexample). (The degree-2 part of n = 16 was handled by growth, item 2.)
+   **Summary: the Akiyama–Watanabe bound holds for every bipartite planar graph with at most 17 vertices.** (Every bipartite planar graph on n ≥ 4 vertices is a spanning subgraph of a quadrangulation on the same vertex set, and deleting edges cannot decrease a(G).)
 3. **Radial graphs of polyhedra.** We computed a(G) exactly with CP-SAT (`code/cpsat_forest.py`). The tetrahedron gives Q₃ (5/8). The octahedron and cube give 10/14, and the icosahedron and dodecahedron give 23/32. Larger maps move *away* from 5/8.
 4. **The Albertson–Berman-type "triangle of gadgets" construction cannot work with small gadgets.**
    Glue three copies of a gadget H at pairs of same-coloured terminals x, y, z, giving 3n_H − 3 vertices. Then
@@ -59,7 +62,7 @@ Consequently, if 8a(H) < 5n_H + 3, then G violates the Akiyama–Watanabe bound.
 Finally, 2a − 2 < 5(2n_H − 2)/8 ⟺ 8a < 5n_H + 3. ∎
 
 In particular, it suffices to find a *forced* vertex s (one lying in every maximum induced forest) in a graph with 8a(H) ≤ 5n_H + 2.
-Among the quadrangulations we enumerated (all with n ≤ 14, plus those with n = 16 and min degree ≥ 3), the only ones meeting this condition have (n, a) = (8, 5), (14, 9) or (16, 10). For n = 15 none can meet it, since all have a ≥ 10. The n = 16 graphs with degree-2 vertices were checked only for the bound, not for forced vertices.
+Among the quadrangulations we enumerated (all with n ≤ 14, plus those with n = 16 and min degree ≥ 3), the only ones meeting this condition have (n, a) = (8, 5), (14, 9) or (16, 10). For n = 15 and n = 17 none can meet it, since all have a ≥ ⌈5n/8⌉ and 8⌈5n/8⌉ ≥ 5n + 3 for those n. The n = 16 graphs with degree-2 vertices were checked only for the bound, not for forced vertices.
 
 **Search result:** `code/forced.py` checked all such graphs: Q₃, the 13 quadrangulations with n = 14 and a = 9, and the 4 with n = 16, a = 10, min degree ≥ 3. **None has a forced vertex.** In each of them, every vertex is avoided by some maximum induced forest (`results/forced_vertices_n8_n14_n16d3.txt`).
 The stricter two-terminal variant (`code/glue2.py`) likewise found nothing for n_H ≤ 14.
