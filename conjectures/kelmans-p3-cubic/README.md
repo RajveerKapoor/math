@@ -42,5 +42,11 @@ If (P) holds, then **Reed's domination conjecture γ(G) ≤ ⌈n/3⌉ holds for 
 
    At 32 vertices we have only 41 of the 126 non-traceable 3-connected cubic graphs: 32 from House of Graphs and 37 from substitutions, overlapping in 28. All of them satisfy (P).
 
+6. **The entire House of Graphs database.** All **8 471** 3-connected cubic graphs among its 30 161 graphs satisfy (P), checked by exact CP-SAT feasibility (`code/kel_hog.py`, `results/hog_all_3conn_cubic_P.txt`).
+7. **Corollary for Reed's domination conjecture (3-connected cubic case; priority uncertain).** A traceable cubic graph has γ ≤ ⌈n/3⌉: take every third vertex of a Hamiltonian path. For the 10 non-traceable 3-connected cubic graphs on 28 and 30 vertices, the exact domination numbers are 8 or 9, below ⌈n/3⌉ = 10. Hence:
+   > **Reed's conjecture γ(G) ≤ ⌈n/3⌉ holds for every 3-connected cubic graph with ≤ 30 vertices.**
+
+   It also holds for all 355 non-traceable 3-connected cubic graphs with ≤ 34 vertices that we have (`code/reed.py`, `results/reed_domination_nontraceable_le34.txt`).
+
 ## What remains open
 (P) itself, for n ≥ 32. The next step would be the complete list of 126 non-traceable 3-connected cubic graphs on 32 vertices, and more beyond that; this needs snarkhunter plus a traceability filter.
