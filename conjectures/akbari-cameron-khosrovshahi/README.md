@@ -34,3 +34,22 @@ Over all graphs on r ≤ 9 vertices, the computed maxima are 2, 3, 6, 8, 14, 18,
 
 ## Rank 10 (2026-11-25)
 All 11 716 571 graphs on 10 vertices are being processed in four parallel parts. See the results section below for the outcome.
+
+## Extremal graphs for ranks 4–9 (complete classification; `code/ack3.c`, `results/extremal_rank*.g6`)
+From all nonsingular bases, we collected every reduced graph of rank r and order m(r), deduplicated up to isomorphism:
+
+| rank r | m(r) | # extremal graphs | inertia (n⁺, n⁰, n⁻) of every extremal graph |
+|---|---|---|---|
+| 4 | 6 | 2 | (2, 2, 2) |
+| 5 | 8 | 2 | (2, 3, 3) |
+| 6 | 14 | 3 | (3, 8, 3) |
+| 7 | 18 | 3 | (3, 11, 4) |
+| 8 | 30 | 4 | (4, 22, 4) |
+| 9 | 38 | 4 | (4, 29, 5) |
+
+**Observed pattern (our conjecture, not proven):** for every r ≥ 2 there are exactly ⌊r/2⌋ reduced graphs of rank r and order m(r), and each has n⁺ = ⌊r/2⌋ and n⁻ = ⌈r/2⌉. This also holds trivially for r = 2 (K₂) and r = 3 (K₃).
+
+**Link with Mohammadian's conjecture (proved here; elementary).** Mohammadian's conjecture says a reduced graph with exactly k negative eigenvalues has order ≤ 2^{k+1} − 2 = m(2k).
+* Let G be such a graph with n⁺(G) ≤ k. Then rank G = n⁺ + n⁻ ≤ 2k. Since m is increasing, ACK at all ranks ≤ 2k gives |G| ≤ m(rank G) ≤ m(2k).
+* **So ACK implies Mohammadian's conjecture for all graphs with n⁺ ≤ n⁻**, and any counterexample to Mohammadian must have n⁺ > n⁻.
+* The extremal graphs for n(k), k = 2, 3, 4 (computed in `conjectures/inertia-torgasev-n4`), are exactly the rank-2k ACK-extremal graphs listed above.
