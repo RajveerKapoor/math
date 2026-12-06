@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\definecolor{ink}{HTML}{145A59}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink} #1}\par}
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}
+{\small\color{ink} DISCRETE MATHEMATICS \hfill RESEARCH NOTE \quad 5 DECEMBER 2026}
+\par\bigskip
+{\LARGE\bfseries How many machines must share the data?}\par
+{\large Integer counts in all-to-all comparison}\par\medskip
+Suppose each pair of data items must be compared on a machine that stores both.
+Items may be copied across machines. How much data must the busiest machine
+hold, even under the best possible placement? A lower bound rules out every
+layout below its threshold.
+
+\heading{Three exact machine counts}
+Let $C(v,k,2)$ be the minimum number of machines that cover every pair of $v$
+equal-sized items when each machine stores at most $k$ items. For every positive
+integer $q$, the following equalities hold.
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule Items & Capacity & Minimum machines & Base layout in the La Jolla archive\\
+\midrule
+$55q$ & $16q$ & 16 & Jan de Heer and Steve Muir, 2010\\
+$69q$ & $19q$ & 18 & Flavio Perona, 2011\\
+$40q$ & $11q$ & 18 & Michael Dambmann, 2008\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, a 16-machine layout already covered all 1,485 pairs of 55 items.
+The argument here proves that fifteen machines cannot do it. Multiplying
+the instance by a million preserves the answer. The cited archive lists the
+intervals $[15,16]$ for $(55,16)$, $[17,18]$ for $(69,19)$ and $[17,18]$ for
+$(80,22)$. The last instance is $q=2$ in the third row. The archive already
+records the exact $q=1$ value in that row.
+
+\heading{A bound for arbitrarily many machines}
+Write $L(m)$ for the infimum of the largest fraction of total data stored on
+one of $m$ machines, allowing arbitrary weights for the data groups. For every
+integer $s\ge3$,
+\[
+ \boxed{\displaystyle L(s^2+s-1)\ \ge\ \frac{s+3}{s^2+3s-1}.}
+\]
+For $19,29,41$ machines this gives $7/27$, $8/39$, and $9/53$. The inequality is
+strictly stronger than the numerical right-hand side of Theorem 1.5 in
+Hall, Horsley and Stinson (2024) throughout this sequence. The numerical
+improvement is small. Determining the optimum load remains a separate
+question. Page 2 proves the formula, and page 3 proves the exact machine counts.
+
+\heading{Evidence and scope}
+The companion Python file contains the archived layouts and checks every
+pair. The impossibility argument uses exact arithmetic and a support reduction
+from fractional matching. These are mathematical claims about static placement.
+Priority and practical system impact have yet to be established.
+\newpage
+{\small\color{ink} PROOF \hfill THE GENERAL BOUND}
+\heading{Represent each group by the machines holding it}
+Group items that occupy exactly the same machines. Their machine sets form a
+pairwise-intersecting family. Let $w_x>0$ be the fraction belonging to group $x$,
+let $r_x$ be its number of machines, and let $p$ bound the load on each machine.
+The weights sum to one. We may assume there are at most $m$ positive groups.
+Indeed, keeping the same sets, maximize total weight subject to the $m$ machine
+capacities and nonnegative weights. The maximum is at least one, and a basic
+optimal solution has at most $m$ positive variables. The feasible region is bounded
+because each group uses a machine. Scale the solution to total weight one.
+Intersection is preserved. This support reduction also appears in the cited
+work of Hall, Horsley and Stinson.
+
+All other groups meet the machines of group $x$. Summing loads over those
+machines counts group $x$ exactly $r_x$ times and every other group at least once.
+Summing over all machines counts each group $r_x$ times. Thus
+\[
+ r_xp\ \ge\ 1+(r_x-1)w_x,\qquad \sum_x r_xw_x\ \le\ mp .
+\]
+If $1/s<p<1/(s-1)$, every group has degree at least $s$. Let $h$ be the integer
+number of degree-$s$ groups and $W$ their combined weight. Set
+\[
+ A=\frac{sp-1}{s-1},\quad B=\frac{(s+1)p-1}{s},\quad D=s+1-mp .
+\]
+The first inequality bounds an individual degree-$s$ or degree-$(s+1)$ weight
+by $A$ or $B$. The second gives $hA\ge W\ge D$. If every degree is $s$ or $s+1$,
+\[
+ 1\le hA+(m-h)B. \tag{1}
+\]
+If at least one degree is $s+2$ or larger, the combined weight of such groups is
+at most $mp-(s+1)+W=W-D$, because each costs at least one extra copy.
+At most $m-h-1$ degree-$(s+1)$ groups remain. Consequently
+\[
+ 1\le 2hA+(m-h-1)B-D. \tag{2}
+\]
+
+\heading{Proof along the infinite sequence}
+Take $m=s^2+s-1$, $d=s^2+3s-1$, and $P=(s+3)/d$. Suppose $p<P$.
+It suffices to study $p$ arbitrarily close to $P$ from below, since a feasible
+load bound stays feasible when raised. Then $1/s<p<P<1/(s-1)$.
+At $P$ the quantities are $A_0=1/((s-1)d)$,
+$B_0=(s+4)/(sd)$, and $D_0=2/d$. Hence $hA_0>D_0$, so $h\ge 2s-1$.
+Substitute $P$ for $p$ to bound the right sides of (1) and (2) from above.
+Both decrease with $h$ since $B_0>2A_0$. At $h=2s-1$ their respective
+shortfalls below one are
+\[
+ \frac{s-2}{(s-1)d}\quad\text{and}\quad
+ \frac{2(s^2-2)}{s(s-1)d}.
+\]
+Both are positive. This exhausts the cases and proves $L(m)\ge P$.\qed
+
+The 2024 formula is the larger root of
+$Q(z)=m(s^2+s-1)z^2-(s^2+2ms-s-1)z+m-1$.
+Here $Q(1/s)=-(s-1)/s^2$, $P>1/s$, and $Q(P)=4/d^2>0$.
+Thus $P$ is strictly above that root for every stated $s$.
+\newpage
+{\small\color{ink} PROOF \hfill EXACT FINITE MINIMA}
+\heading{The finite arithmetic}
+For $14\le m\le19$ it suffices to consider $1/4<p<1/3$ and take $s=4$.
+A smaller feasible cap could be raised into this interval. For each integer
+$0\le h\le m$, the inequality $hA\ge D$ gives
+$p\ge (15+h)/(3m+4h)$. Additionally, (1) or (2) requires, respectively,
+\[
+ p\ge\frac{12+3m+h}{15m+h}
+ \qquad\text{or}\qquad
+ p\ge\frac{69+5h+3m}{17h+27m-15}.
+\]
+The second case requires $h<m$. Take the larger of the two required bounds
+within each case, then the minimum over all cases and $h$. Allowing $p\ge1/3$
+gives the following results, each below $1/3$.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule Machines $m$ & 14 & 15 & 16 & 17 & 18 & 19\\
+\midrule
+Lower bound for $L(m)$ & $3/10$ & $23/79$ & $71/251$ & $73/265$ & $23/86$ & $7/27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry exceeds the numerical lower bound in the cited 2024 formula. The
+companion checker makes each comparison by squaring nonnegative rational numbers.
+For the three exact machine counts it is enough to observe
+\[
+ \frac{23}{79}-\frac{16}{55}=\frac{1}{4345},\qquad
+ \frac{73}{265}-\frac{19}{69}=\frac{2}{18285},\qquad
+ \frac{73}{265}-\frac{11}{40}=\frac{1}{2120}.
+\]
+A layout using fewer machines could be padded with empty machines, so each
+strict inequality rules out every smaller count. For the matching upper
+bounds, replace every item of its archived base layout by $q$ copies and put
+all copies on exactly the machines that held the original. Copies of the same
+item meet on those machines, and pairs from different items meet by the original
+covering property. Capacities and item counts scale by $q$.\qed
+\heading{Reproduction and sources}
+Run \texttt{python3 verify.py} with a standard Python 3 installation. The checker
+enumerates the integer cases and verifies item labels, capacities, machine counts,
+and all $1{,}485$, $2{,}346$, and $780$ base pairs, respectively. The proof on
+page 2 supplies the argument for infinitely many machine counts and the scaling
+argument applies to all positive $q$.
+
+Joanne Hall, Daniel Horsley and Douglas R. Stinson, \emph{Bounds on data limits for
+all-to-all comparison from combinatorial designs}, Designs, Codes and
+Cryptography 92 (2024), 2863--2879. The baseline is Theorem 1.5 of the journal
+version, Theorem 1.3 of the preprint. \href{https://doi.org/10.1007/s10623-024-01418-6}{Journal article}
+$\cdot$ \href{https://arxiv.org/abs/2309.00213}{Open preprint}
+
+Daniel M. Gordon, \emph{La Jolla Coverings Repository}, v1.2.1, November 2026.
+The block lists are reproduced under CC BY 4.0 and reformatted in the checker.
+The construction authors are credited on page 1. Comparisons refer to this
+fixed snapshot. \href{https://zenodo.org/records/24119701}{Archived data}
+$\cdot$ \href{https://creativecommons.org/licenses/by/4.0/}{License}
+\end{document}

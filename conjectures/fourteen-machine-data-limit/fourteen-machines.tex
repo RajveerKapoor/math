@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{145A59}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink} #1}\par}
+\begin{document}
+{\small\color{ink} DISCRETE MATHEMATICS \hfill RESEARCH NOTE \quad 6 DECEMBER 2026}
+\par\bigskip
+{\LARGE\bfseries The exact data limit for fourteen machines}\par
+{\large A computer-assisted proof for all-to-all comparison}\par\medskip
+Suppose each pair of items must share at least one machine. Data may be copied,
+and groups of items may have arbitrary positive weights. How small can the
+largest fraction of the data on any one of fourteen machines be?
+\[
+                         \boxed{L(14)=7/23.}
+\]
+In particular, some machine must hold at least $30.43478\ldots\%$ of the data.
+A layout of 69 equal-sized items with 21 on each machine attains the limit.
+The lower bound allows all real-valued group weights. A fixed number of
+indivisible items can impose further restrictions.
+
+\heading{What was known}
+Hall, Horsley and Stinson's 2024 paper reports the exact values for one through
+thirteen machines in Section 3. Its Theorem 1.5 gives a lower bound of
+approximately $0.298898$ at fourteen. Colin Barker's 2008 $(69,21,2)$ layout
+in the La Jolla Coverings Repository gives the matching upper bound $21/69$ for
+the result above. The contribution here is the impossibility proof below. A
+search for the exact value and its equivalent fractional-matching formulation did
+not establish publication priority. This note has not undergone external review.
+
+\heading{Reduce the data to at most fourteen weighted groups}
+Combine items with the same machine set. Distinct groups have intersecting
+machine sets. Scale the total weight to 69. Suppose some layout has maximum
+machine load $K<21$. Keep its machine sets and maximize total weight subject
+to the same fourteen capacity constraints and nonnegative weights. The feasible
+polytope is bounded since every group lies on a machine. An optimal extreme
+point has at most fourteen positive weights: if more columns were used, linear
+dependence would permit a small perturbation in both directions with identical
+machine loads. The optimum is at least 69; scale back to 69 and discard
+zero-weight groups. This is the support reduction used in the 2024 paper.
+
+For group $i$ let $w_i$ be its weight, $S_i$ its set of machines and
+$r_i=|S_i|$. Summing the loads over $S_i$ covers the whole dataset and counts
+group $i$ exactly $r_i$ times, so
+\[
+     r_i K\ge 69+(r_i-1)w_i,\qquad \sum_i r_iw_i\le14K<294.
+\]
+Thus every group uses at least four machines. Each group using exactly four
+weighs less than five. Call its machine set a \emph{four-set}. If any machine
+is unused by the four-sets, every group uses at least four of the other thirteen.
+That would require capacity $4\cdot69=276$ on those machines, whereas they
+hold less than $13\cdot21=273$. Consequently the four-sets must use all
+fourteen machines.
+\newpage
+{\small\color{ink} PROOF \hfill THE SMALL NUMBER OF POSSIBLE CASES}
+\heading{How many four-sets can there be?}
+Write $h$ for their number, $W$ for their total weight, and $T=5h-W$ for
+their total deficit below weight five. We have $345-W\le\sum_i r_iw_i<294$,
+so $W>51$. Therefore $11\le h\le14$. When $h=11$ the deficit satisfies
+$T<4$, and when $h=12$ it satisfies $T<9$.
+
+When $h=13$ there must be one other group, since thirteen four-sets alone
+would weigh less than 65. If it uses five machines it weighs less than
+$(5\cdot21-69)/4=9$. If it uses six or more, the total budget for copies
+beyond four per item is less than $294-4\cdot69=18$, so its weight is again
+less than nine. Thus $W>60$ and $T<5$. When $h=14$ all groups are four-sets
+and $T=70-69=1$.
+
+Let $d_j$ count the four-sets using machine $j$, and $d=\max_j d_j$.
+Every machine is used by the four-sets. Their total load on machine $j$ is
+at least $5d_j-T$ and is strictly below 21. The maximum $d$ is at least four
+because $4h>3\cdot14$. The remaining possibilities are
+\[
+\begin{array}{c|cccc}
+ h & 11 & 12 & 13 & 14\\ \hline
+ d & 4 & 4,5 & 4,5 & 4 .
+\end{array}
+\]
+
+\heading{Four sets through a machine are too few}
+Suppose $d=4$. A four-set meets all $h-1$ other four-sets, so for each $S_i$
+of size four,
+\[
+        \sum_{j\in S_i}(d_j-1)\ge h-1,
+        \qquad \sum_{j\in S_i}(4-d_j)\le13-h.
+\]
+For $h=14$ the second inequality is already impossible. Otherwise, since
+every machine is used and every term is nonnegative, $d_j\ge h-9$ for every
+$j$. Summing the second inequality over the four-sets now gives
+\[
+ (h-9)(56-4h)
+ \ \le\ \sum_{j=1}^{14}d_j(4-d_j)
+ \ \le\ h(13-h).
+\]
+For $h=11,12,13$ the respective lower and upper bounds are $(24,22)$,
+$(24,12)$ and $(16,0)$. This rules out $d=4$ in every case.
+
+\heading{A safe bound for partial families}
+It remains to consider $d=5$, with $(h,T)=(12,{<}9)$ or $(13,{<}5)$.
+For any partial selection of four-sets put $\delta_i=5-w_i$ and
+$e_{ij}=|S_i\cap S_j|-1$ for $i\ne j$. Summing loads over $S_i$ now also
+counts at least $e_{ij}$ extra copies of each selected $j$. Hence
+$3\delta_i\ge\sum_{j\ne i}e_{ij}(5-\delta_j)$.
+For a connected component of the graph of positive $e_{ij}$, let $b_i$ be
+the sum of edge weights at $i$ and $\Delta=\max_i b_i$. Addition gives
+\[
+       \sum_{i\ \mathrm{in\ component}}\delta_i
+             \ \ge\ \frac{5\sum_i b_i}{3+\Delta}.
+\]
+Summing these bounds over components gives a lower bound on $T$ valid for
+every completion. It justifies each deficit-based pruning step on page 3.
+\newpage
+{\small\color{ink} PROOF \hfill REPRODUCING THE FINITE CERTIFICATE}
+\heading{Exhaust the cases with a machine used five times}
+Label a machine incident with five four-sets as machine 0. Its five sets each
+use three of the other thirteen machines. No further four-set can use machine
+0. The file \texttt{verify\_fourteen.py} executes the following finite search
+using only integer arithmetic and the Python standard library.
+\begin{enumerate}
+\item Build the five sets through machine 0 one at a time. At each addition try
+all $\binom{13}{3}$ triples. Reject duplicate sets and selections reaching the
+deficit budget. The looser budget of nine is valid for both cases.
+\item Remove equivalent partial selections. For each of the thirteen other
+machines record the subset of the chosen sets containing it, retaining empty
+subsets and multiplicities. Two ordered selections have identical sorted
+records precisely when a permutation of the thirteen machines takes one to
+the other. Try every permutation of the at most five set labels as well.
+Extensions of equivalent selections correspond by the same relabeling.
+\item For each resulting selection try additional four-sets from the other
+thirteen machines in a fixed increasing list order. Each new set must meet
+every chosen set, keep every machine degree at most five, and obey the
+component deficit bound. Each unordered collection of additional sets is
+visited in its unique list order unless an inadmissible prefix has been
+excluded. At length $h$, test whether the union uses all fourteen machines.
+\end{enumerate}
+There are 63 initial selections of five up to these equivalences. After choosing
+one representative of each, the remaining search gives
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Four-sets $h$ & Deficit ceiling (strict) & Completions & Using all 14\\
+\midrule
+12 & 9 & 96 & 0\\
+13 & 5 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 96 counts labeled completions after the initial symmetry reduction.
+The final column contradicts the necessity proved on page 1. This excludes
+every layout with load below $21/69$. The checker separately verifies the
+archived upper construction, including every one of its 2,346 item pairs. Thus
+the lower and upper bounds coincide. \hfill$\square$
+
+\heading{Reproduction and sources}
+Run \texttt{python3 verify\_fourteen.py} with Python 3.10 or later. The file
+contains the complete upper witness. A separate exploratory enumeration using
+canonical labels of incidence graphs also found no surviving family on all
+fourteen machines. The verifier above requires no graph library.
+
+Joanne Hall, Daniel Horsley and Douglas R. Stinson, \emph{Bounds on data limits
+for all-to-all comparison from combinatorial designs} (2024).
+\href{https://doi.org/10.1007/s10623-024-01418-6}{Journal article}
+$\cdot$ \href{https://arxiv.org/abs/2309.00213}{Open preprint}
+
+Colin Barker, $(69,21,2)$ covering, December 2008, in Daniel M. Gordon's
+\emph{La Jolla Coverings Repository}, v1.2.1. The checker groups the archived
+item labels by common machine membership.
+\href{https://zenodo.org/records/24119701}{Archived data}
+$\cdot$ \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+\end{document}
